@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { FeaturedCarousel } from './components/FeaturedCarousel';
@@ -30,8 +30,17 @@ export function App() {
   const [gridCols, setGridCols] = useState<2 | 4>(4);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
 
   const { setIsCartOpen } = useCart();
+
+  useEffect(() => {
+    const updateScrollPosition = () => setIsAtTop(window.scrollY <= 1);
+
+    updateScrollPosition();
+    window.addEventListener('scroll', updateScrollPosition, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrollPosition);
+  }, []);
 
   // Filter products by category
   const filteredProducts = activeCategory === 'ALL'
@@ -50,10 +59,11 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#1a1a1a] flex flex-col font-sans antialiased selection:bg-black selection:text-white pt-20">
+    <div className={`min-h-screen bg-white text-[#1a1a1a] flex flex-col font-sans antialiased selection:bg-black selection:text-white ${activeTab === 'home' ? '' : 'pt-20'}`}>
       {/* Fixed Header with Mega Menu */}
       <Header
         activeTab={activeTab}
+        isAtTop={isAtTop}
         setActiveTab={handleNavigate}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
@@ -65,7 +75,7 @@ export function App() {
         {activeTab === 'home' && (
           <>
             {/* Section 1: Full-HD Hero Video */}
-            <Hero />
+            <Hero isAtTop={isAtTop} />
 
             {/* Section 2: FEATURED PRODUCTS Horizontal Carousel */}
             <FeaturedCarousel

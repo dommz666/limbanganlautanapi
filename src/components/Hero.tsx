@@ -1,8 +1,16 @@
 import React from 'react';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  isAtTop: boolean;
+}
+
+export const Hero: React.FC<HeroProps> = ({ isAtTop }) => {
   return (
-    <section className="relative w-full h-screen h-[100svh] min-h-screen bg-neutral-900 overflow-hidden select-none">
+    <section
+      className={`relative w-full bg-neutral-900 overflow-hidden select-none transition-[height] duration-700 ease-in-out ${
+        isAtTop ? 'h-[100svh]' : 'h-[70svh] min-h-[28rem]'
+      }`}
+    >
       {/* Full-HD Hero Background Video */}
       <div className="absolute inset-0 z-0">
         <video
