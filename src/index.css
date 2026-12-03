@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Strictly enforce ZERO border radius and ZERO box shadows per design system rules */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0px !important;
+    box-shadow: none !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Monospace numbers tabular figures */
+  .font-mono,
+  .font-mono-spec {
+    font-family: 'JetBrains Mono', 'Space Mono', Menlo, Consolas, monospace;
+    font-feature-settings: "tnum" 1, "zero" 1;
+  }
+}
+
+/* Custom utilitarian hairline borders */
+.border-hairline {
+  border-color: #E5E5E5;
+}
+
+.border-hairline-dark {
+  border-color: #0A0A0A;
+}
+
+/* Mechanical image hover transitions */
+.img-editorial {
+  filter: grayscale(20%) contrast(105%);
+  transition: filter 150ms cubic-bezier(0, 0, 0.2, 1), transform 150ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.img-editorial:hover {
+  filter: grayscale(0%) contrast(110%);
+}
+
+/* Custom minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+  border-left: 1px solid #E5E5E5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0A0A0A;
+}

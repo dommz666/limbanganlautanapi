@@ -1,0 +1,217 @@
+﻿import React, { useState } from 'react';
+import { useCart } from '../context/CartContext';
+
+interface HeaderProps {
+  activeTab: 'home' | 'shop' | 'journal' | 'brand' | 'safety';
+  setActiveTab: (tab: 'home' | 'shop' | 'journal' | 'brand' | 'safety') => void;
+  onOpenCart: () => void;
+  onOpenSearch: () => void;
+  onSelectCategory?: (cat: string) => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  activeTab,
+  setActiveTab,
+  onOpenCart,
+  onOpenSearch,
+  onSelectCategory,
+}) => {
+  const { totalItems } = useCart();
+  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleCategoryClick = (categoryName: string) => {
+    setActiveTab('shop');
+    if (onSelectCategory) {
+      onSelectCategory(categoryName);
+    }
+    setMegaMenuOpen(false);
+    setMobileMenuOpen(false);
+  };
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-[100] w-full transition-all duration-300 ease-in-out transform-gpu bg-white border-b border-black/5 shadow-sm select-none">
+      {/* Main Bar */}
+      <div className="mx-auto px-4 md:px-8 lg:px-12 flex h-20 items-center">
+        {/* Mobile View (< lg) */}
+        <div className="flex w-full items-center lg:hidden h-full">
+          <div className="flex-1">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 hover:opacity-50 transition-opacity"
+              aria-label="Toggle Menu"
+            >
+              <img src="/hamburger.svg" alt="Menu" className="w-6 h-6" />
+            </button>
+          </div>
+
+          <div className="flex-1 flex justify-end items-center gap-3">
+            <button
+              onClick={onOpenSearch}
+              className="p-2 text-[#1a1a1a] hover:opacity-50 transition-opacity"
+              aria-label="Search"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+
+            <button
+              onClick={onOpenCart}
+              className="text-[12px] font-medium tracking-[0.15em] uppercase text-[#1a1a1a] hover:opacity-50"
+            >
+              CART ({totalItems})
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop View (lg+) */}
+        <div className="hidden lg:flex w-full items-center justify-between h-full">
+          {/* Left Nav */}
+          <nav className="flex items-center gap-8 text-[13px] font-regular uppercase tracking-[0.2em] h-full">
+            <div className="h-full flex items-center">
+              <button
+                onClick={() => {
+                  setActiveTab('shop');
+                  setMegaMenuOpen(false);
+                }}
+                onMouseEnter={() => setMegaMenuOpen(true)}
+                className={`transition-colors hover:opacity-50 h-full flex items-center ${
+                  activeTab === 'shop' ? 'text-black font-semibold' : 'text-[#1a1a1a]'
+                }`}
+              >
+                SHOP
+              </button>
+            </div>
+            <div className="h-full flex items-center">
+              <button
+                onClick={() => {
+                  setActiveTab('journal');
+                  setMegaMenuOpen(false);
+                }}
+                className={`transition-colors hover:opacity-50 h-full flex items-center ${
+                  activeTab === 'journal' ? 'text-black font-semibold' : 'text-[#1a1a1a]'
+                }`}
+              >
+                JOURNAL
+              </button>
+            </div>
+            <div className="h-full flex items-center">
+              <button
+                onClick={() => {
+                  setActiveTab('brand');
+                  setMegaMenuOpen(false);
+                }}
+                className={`transition-colors hover:opacity-50 h-full flex items-center ${
+                  activeTab === 'brand' ? 'text-black font-semibold' : 'text-[#1a1a1a]'
+                }`}
+              >
+                THE BRAND
+              </button>
+            </div>
+          </nav>
+
+          {/* Right Nav */}
+          <div className="flex items-center justify-end gap-3 font-mono">
+            {/* Search */}
+            <button
+              onClick={onOpenSearch}
+              className="px-3 py-2 text-[13px] font-sans font-regular tracking-[0.2em] transition-colors hover:opacity-50 cursor-pointer text-[#1a1a1a] uppercase"
+            >
+              SEARCH
+            </button>
+
+            {/* Cart */}
+            <button
+              onClick={onOpenCart}
+              className="px-4 py-2 bg-black text-white text-[12px] font-sans font-medium tracking-[0.2em] uppercase hover:bg-neutral-800 transition-colors"
+            >
+              CART ({totalItems})
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Interactive Mega Menu Dropdown (Exact markup & styling of jamesboogie.com) */}
+      <div
+        onMouseLeave={() => setMegaMenuOpen(false)}
+        className={`absolute top-full left-0 w-80 max-w-[calc(100vw-2rem)] bg-white border border-black/10 transition-all duration-300 ease-in-out overflow-hidden hidden lg:block ${
+          megaMenuOpen ? 'max-h-[600px] opacity-100 visible' : 'max-h-0 opacity-0 invisible'
+        }`}
+      >
+        <div className="w-full grid grid-cols-1">
+          {/* Column 1: Products */}
+          <div className="p-6 space-y-5">
+            <h3 className="text-[12px] font-bold tracking-[0.2em] text-black uppercase">
+              PRODUCTS
+            </h3>
+            <ul className="space-y-3 pt-1">
+              {[
+                { label: 'ALL PRODUCTS', cat: 'ALL' },
+                { label: 'FLARE', cat: 'FLARE' },
+                { label: 'BOMB SMOKE', cat: 'BOMB SMOKE' },
+              ].map((item) => (
+                <li key={item.label} className="flex items-center gap-2 group">
+                  <span className="text-[16px] text-neutral-400 group-hover:text-black font-regular tracking-tighter">
+                    &gt;
+                  </span>
+                  <button
+                    onClick={() => handleCategoryClick(item.cat)}
+                    className="text-[12px] font-regular tracking-[0.15em] text-black/80 hover:text-black transition-colors uppercase text-left"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Mobile Drawer Menu */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-white border-t border-black/10 px-6 py-6 space-y-4 text-xs font-mono uppercase">
+          <button
+            onClick={() => {
+              setActiveTab('shop');
+              setMobileMenuOpen(false);
+            }}
+            className="block w-full text-left py-2 font-bold text-black border-b border-black/5"
+          >
+            SHOP ALL PRODUCTS
+          </button>
+          <button
+            onClick={() => {
+              setActiveTab('journal');
+              setMobileMenuOpen(false);
+            }}
+            className="block w-full text-left py-2 font-bold text-black border-b border-black/5"
+          >
+            JOURNAL
+          </button>
+          <button
+            onClick={() => {
+              setActiveTab('brand');
+              setMobileMenuOpen(false);
+            }}
+            className="block w-full text-left py-2 font-bold text-black border-b border-black/5"
+          >
+            THE BRAND
+          </button>
+          <button
+            onClick={() => {
+              setActiveTab('safety');
+              setMobileMenuOpen(false);
+            }}
+            className="block w-full text-left py-2 font-bold text-accent border-b border-black/5"
+          >
+            SAFETY PROTOCOLS [18+]
+          </button>
+
+        </div>
+      )}
+    </header>
+  );
+};
