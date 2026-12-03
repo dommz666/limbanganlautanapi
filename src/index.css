@@ -70,6 +70,10 @@
   padding-top: env(safe-area-inset-top, 0px);
 }
 
+.language-picker summary::-webkit-details-marker {
+  display: none;
+}
+
 .cart-checkout {
   padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
 }

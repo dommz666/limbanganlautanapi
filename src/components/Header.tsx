@@ -51,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           <div className="flex-1 flex justify-end items-center gap-3">
-            <LanguageSwitcher />
+            <LanguageSwitcher mobile />
             <button
               onClick={onOpenSearch}
               className="p-2 text-[#1a1a1a] hover:opacity-50 transition-opacity"
