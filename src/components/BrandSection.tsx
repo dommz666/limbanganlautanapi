@@ -36,7 +36,7 @@ export const BrandSection: React.FC<{ onExploreShop: () => void }> = ({ onExplor
 
           <div className="aspect-[4/3] bg-surface border border-hairline overflow-hidden">
             <img
-              src="/images/flare-dns-box.jpg"
+              src="/images/flare-dns-box.webp"
               alt="Produk Red Flare DNS Lantern"
               className="w-full h-full object-cover"
             />

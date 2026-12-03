@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, CartItem } from '../types';
+import { PRODUCTS } from '../data/products';
 
 interface CartContextType {
   items: CartItem[];
@@ -25,11 +26,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       const savedItems = JSON.parse(saved) as CartItem[];
       return savedItems.reduce<CartItem[]>((normalizedItems, item) => {
+        const currentProduct = PRODUCTS.find(product => product.id === item.product?.id);
+        if (!currentProduct || !Number.isSafeInteger(item.quantity) || item.quantity < 1) return normalizedItems;
         const existing = normalizedItems.find(({ product }) => product.id === item.product.id);
         if (existing) {
           existing.quantity += item.quantity;
         } else {
-          normalizedItems.push({ product: item.product, quantity: item.quantity });
+          normalizedItems.push({ product: currentProduct, quantity: item.quantity });
         }
         return normalizedItems;
       }, []);

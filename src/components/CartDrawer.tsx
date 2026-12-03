@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { FORMAT_AMOUNT } from '../data/products';
 import { CloseIcon, PlusIcon, MinusIcon, WhatsAppIcon } from './Icons';
@@ -23,6 +23,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
   const [isConfirmed18, setIsConfirmed18] = useState(false);
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
   const orderSubmitted = useRef(false);
+
+  useEffect(() => {
+    const resetCheckout = () => {
+      orderSubmitted.current = false;
+      setIsSubmittingOrder(false);
+    };
+    window.addEventListener('pageshow', resetCheckout);
+    window.addEventListener('focus', resetCheckout);
+    if (isCartOpen) resetCheckout();
+    return () => {
+      window.removeEventListener('pageshow', resetCheckout);
+      window.removeEventListener('focus', resetCheckout);
+    };
+  }, [isCartOpen]);
 
   if (!isCartOpen) return null;
 
@@ -67,7 +81,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden select-none">
+    <div className="fixed inset-0 z-[120] overflow-hidden select-none">
       {/* Semi-transparent backdrop */}
       <div
         className="absolute inset-0 bg-black/60 transition-opacity"
@@ -76,12 +90,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
 
       {/* Slide-over panel: ZERO border-radius, 1px solid #0A0A0A left border */}
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-0 md:pl-10">
-        <div className="w-screen max-w-md bg-white border-l border-primary flex flex-col justify-between">
+        <div className="cart-panel w-screen max-w-md h-full min-h-0 bg-white border-l border-primary flex flex-col">
           {/* Header */}
-          <div className="p-5 border-b border-hairline flex items-center justify-between bg-white">
+          <div className="p-4 border-b border-hairline flex flex-wrap gap-2 items-center justify-between bg-white shrink-0">
             <div className="flex items-center space-x-2">
               <span className="font-extrabold text-sm uppercase tracking-tight text-primary">
-                CART MANIFEST
+                KERANJANG
               </span>
               <span className="font-mono text-xs text-secondary">
                 [{totalItems.toString().padStart(2, '0')} ITEMS]
@@ -90,13 +104,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
             <div className="flex items-center gap-2">
               <button
                 onClick={onContinueShopping}
-                className="px-2.5 py-2 text-[10px] font-bold tracking-wider text-primary border border-hairline hover:border-primary transition-colors"
+                className="min-h-11 px-2.5 py-2 text-[10px] font-bold tracking-wider text-primary border border-hairline hover:border-primary transition-colors"
               >
-                LANJUT BELANJA
+                + TAMBAH BARANG
               </button>
               <button
                 onClick={() => setIsCartOpen(false)}
-                className="p-1.5 text-secondary hover:text-primary transition-colors border border-hairline hover:border-primary"
+                className="min-w-11 min-h-11 flex items-center justify-center text-secondary hover:text-primary transition-colors border border-hairline hover:border-primary"
                 aria-label="Close cart"
               >
                 <CloseIcon className="w-4 h-4" />
@@ -104,15 +118,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
             </div>
           </div>
 
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           {/* Cart Item List */}
-          <div className="flex-grow overflow-y-auto divide-y divide-hairline">
+          <div className="divide-y divide-hairline">
             {items.length === 0 ? (
               <div className="py-24 px-6 text-center space-y-3 font-mono">
                 <p className="text-xs text-secondary uppercase tracking-widest">
                   [BAG IS EMPTY // NO ARTICLES SELECTED]
                 </p>
                 <button
-                  onClick={() => setIsCartOpen(false)}
+                  onClick={onContinueShopping}
                   className="text-xs uppercase underline text-primary hover:text-secondary"
                 >
                   RETURN TO SHOP
@@ -131,7 +146,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                   </div>
 
                   {/* Item Details */}
-                  <div className="flex-grow flex flex-col justify-between">
+                  <div className="min-w-0 flex-grow flex flex-col justify-between">
                     <div>
                       <div className="flex justify-between items-start">
                         <h4 className="font-bold text-xs uppercase text-primary leading-tight line-clamp-1">
@@ -150,21 +165,33 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                     </div>
 
                     {/* Quantity Selector & Item Subtotal */}
-                    <div className="flex items-center justify-between pt-2 border-t border-hairline mt-2">
+                    <div className="flex flex-wrap gap-2 items-center justify-between pt-2 border-t border-hairline mt-2">
                       <div className="flex items-center border border-hairline">
                         <button
                           onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                          className="p-1.5 text-secondary hover:text-primary transition-colors hover:bg-surface"
+                          className="min-w-11 min-h-11 flex items-center justify-center text-secondary hover:text-primary transition-colors hover:bg-surface touch-manipulation"
                           aria-label="Decrease quantity"
                         >
                           <MinusIcon className="w-3 h-3" />
                         </button>
-                        <span className="font-mono text-xs px-2.5 text-primary font-bold">
-                          {item.quantity}
-                        </span>
+                        <input
+                          type="number"
+                          min="1"
+                          step="1"
+                          inputMode="numeric"
+                          aria-label={`Jumlah ${item.product.name}`}
+                          value={item.quantity}
+                          onChange={(e) => {
+                            const quantity = Number(e.target.value);
+                            if (Number.isSafeInteger(quantity) && quantity > 0) {
+                              updateQuantity(item.product.id, quantity);
+                            }
+                          }}
+                          className="w-12 min-h-11 text-center font-mono text-base text-primary font-bold bg-white"
+                        />
                         <button
                           onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                          className="p-1.5 text-secondary hover:text-primary transition-colors hover:bg-surface"
+                          className="min-w-11 min-h-11 flex items-center justify-center text-secondary hover:text-primary transition-colors hover:bg-surface touch-manipulation"
                           aria-label="Increase quantity"
                         >
                           <PlusIcon className="w-3 h-3" />
@@ -183,7 +210,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
 
           {/* Cart Footer & Checkout CTAs */}
           {items.length > 0 && (
-            <div className="p-5 border-t border-primary bg-white space-y-4">
+            <div className="cart-checkout p-4 border-t border-primary bg-white space-y-4">
               {/* WhatsApp Checkout Fields */}
               <div className="space-y-2 border border-hairline p-3 bg-surface font-mono text-xs">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-secondary">
@@ -193,15 +220,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                   type="text"
                   placeholder="CONSIGNEE NAME (OPTIONAL)"
                   value={customerName}
+                  autoComplete="name"
+                  aria-label="Nama pembeli"
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full bg-white border border-hairline px-2.5 py-1.5 text-xs font-mono uppercase text-primary placeholder:text-secondary/60 focus:outline-none focus:border-primary"
+                  className="w-full bg-white border border-hairline px-2.5 py-2 text-base md:text-xs font-mono text-primary placeholder:text-secondary/60 focus:outline-none focus:border-primary"
                 />
                 <textarea
                   rows={2}
                   placeholder="ALAMAT TUJUAN (JALAN, KOTA, PROVINSI)"
                   value={customerAddress}
+                  autoComplete="street-address"
+                  aria-label="Alamat tujuan"
                   onChange={(e) => setCustomerAddress(e.target.value)}
-                  className="w-full bg-white border border-hairline px-2.5 py-1.5 text-xs font-mono uppercase text-primary placeholder:text-secondary/60 focus:outline-none focus:border-primary"
+                  className="w-full bg-white border border-hairline px-2.5 py-2 text-base md:text-xs font-mono text-primary placeholder:text-secondary/60 focus:outline-none focus:border-primary"
                 />
 
                 <label className="flex items-center space-x-2 pt-1 cursor-pointer">
@@ -235,6 +266,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
 
               {/* Primary CTA: Checkout via WhatsApp */}
               <button
+                type="button"
                 onClick={handleWhatsAppCheckout}
                 disabled={isSubmittingOrder}
                 className="w-full bg-primary text-white py-3.5 px-4 font-bold text-xs uppercase tracking-widest hover:bg-neutral-800 transition-colors flex items-center justify-center space-x-2"
@@ -245,6 +277,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
 
             </div>
           )}
+          </div>
         </div>
       </div>
     </div>

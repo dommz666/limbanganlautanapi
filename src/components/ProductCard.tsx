@@ -52,7 +52,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelectProdu
         {!isSoldOut && (
           <div
             className={`absolute bottom-0 left-0 right-0 z-20 transition-transform duration-200 ease-out ${
-              isHovered ? 'translate-y-0' : 'translate-y-full'
+              isHovered ? 'translate-y-0' : 'translate-y-0 lg:translate-y-full'
             }`}
           >
             <button

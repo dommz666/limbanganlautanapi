@@ -63,3 +63,27 @@
 ::-webkit-scrollbar-thumb {
   background: #0A0A0A;
 }
+
+.cart-panel {
+  height: 100%;
+  max-height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.cart-checkout {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+@media (hover: none) {
+  .group .group-hover\:translate-y-0 {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

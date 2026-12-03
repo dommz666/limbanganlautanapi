@@ -19,7 +19,7 @@ export const Hero: React.FC<HeroProps> = ({ isAtTop }) => {
           muted
           playsInline
           preload="auto"
-          poster="/videos/hero-poster.jpg"
+          poster="/videos/hero-poster.webp"
           className="absolute inset-0 w-full h-full object-cover object-center"
         >
           <source src="/videos/hero-banner.mp4" type="video/mp4" />

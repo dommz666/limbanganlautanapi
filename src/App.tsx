@@ -32,7 +32,15 @@ export function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
 
-  const { setIsCartOpen } = useCart();
+  const { isCartOpen, setIsCartOpen } = useCart();
+  const isOverlayOpen = isCartOpen || isSearchOpen || selectedProduct !== null;
+
+  useEffect(() => {
+    if (!isOverlayOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [isOverlayOpen]);
 
   useEffect(() => {
     const updateScrollPosition = () => setIsAtTop(window.scrollY <= 1);

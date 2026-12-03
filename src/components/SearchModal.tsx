@@ -39,7 +39,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onSel
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-white/95 backdrop-blur-sm select-none">
+    <div className="fixed inset-0 z-[110] flex flex-col bg-white/95 backdrop-blur-sm select-none">
       {/* Top Bar with Search Input */}
       <div className="w-full border-b border-primary bg-white px-4 md:px-8 py-5">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">

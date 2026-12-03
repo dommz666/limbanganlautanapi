@@ -67,11 +67,12 @@ export const FeaturedCarousel: React.FC<FeaturedCarouselProps> = ({ products, on
 
               {/* Quick Add overlay button */}
               <button
+                disabled={product.status === 'SOLD OUT'}
                 onClick={(e) => {
                   e.stopPropagation();
                   addItem(product);
                 }}
-                className="absolute bottom-0 left-0 right-0 py-2.5 bg-black text-white text-[11px] font-sans font-medium tracking-[0.2em] uppercase translate-y-full group-hover:translate-y-0 transition-transform duration-200"
+                className="absolute bottom-0 left-0 right-0 py-2.5 bg-black text-white text-[11px] font-sans font-medium tracking-[0.2em] uppercase translate-y-0 lg:translate-y-full group-hover:translate-y-0 transition-transform duration-200"
               >
                 + QUICK ADD
               </button>

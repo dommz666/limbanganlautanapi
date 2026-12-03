@@ -8,9 +8,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 40000,
     status: 'AVAILABLE',
     description: 'RED FLARE DNS Lantern, varian isi 1 pcs.',
-    imagePackshot: '/images/flare-dns.jpg',
+    imagePackshot: '/images/flare-dns.webp',
     gallery: [
-      '/images/flare-dns.jpg'
+      '/images/flare-dns.webp'
     ],
   },
   {
@@ -20,9 +20,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 80000,
     status: 'AVAILABLE',
     description: 'RED FLARE DNS Lantern, varian isi 2 pcs.',
-    imagePackshot: '/images/flare-dns-2pcs.jpg',
+    imagePackshot: '/images/flare-dns-2pcs.webp',
     gallery: [
-      '/images/flare-dns-2pcs.jpg'
+      '/images/flare-dns-2pcs.webp'
     ],
   },
   {
@@ -32,9 +32,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 140000,
     status: 'AVAILABLE',
     description: 'RED FLARE DNS Lantern dalam kemasan box.',
-    imagePackshot: '/images/flare-dns-box.jpg',
+    imagePackshot: '/images/flare-dns-box.webp',
     gallery: [
-      '/images/flare-dns-box.jpg'
+      '/images/flare-dns-box.webp'
     ],
   },
   {
@@ -44,9 +44,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 3120000,
     status: 'AVAILABLE',
     description: 'RED FLARE DNS Lantern dalam kemasan karton.',
-    imagePackshot: '/images/flare-dns-karton.jpg',
+    imagePackshot: '/images/flare-dns-karton.webp',
     gallery: [
-      '/images/flare-dns-karton.jpg'
+      '/images/flare-dns-karton.webp'
     ]
   },
   {
@@ -56,9 +56,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 65000,
     status: 'AVAILABLE',
     description: 'Parachute Rocket MK8.',
-    imagePackshot: '/images/parachute-rocket-mk8.jpg',
+    imagePackshot: '/images/parachute-rocket-mk8.webp',
     gallery: [
-      '/images/parachute-rocket-mk8.jpg'
+      '/images/parachute-rocket-mk8.webp'
     ]
   },
   {
@@ -68,9 +68,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 55000,
     status: 'AVAILABLE',
     description: 'Tongkat asap warna biru.',
-    imagePackshot: '/images/tongkat-asap-biru.jpg',
+    imagePackshot: '/images/tongkat-asap-biru.webp',
     gallery: [
-      '/images/tongkat-asap-biru.jpg'
+      '/images/tongkat-asap-biru.webp'
     ]
   },
   {
@@ -80,9 +80,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 50000,
     status: 'AVAILABLE',
     description: 'Stick asap warna-warni.',
-    imagePackshot: '/images/stick-asap-warnawarni.jpg',
+    imagePackshot: '/images/stick-asap-warnawarni.webp',
     gallery: [
-      '/images/stick-asap-warnawarni.jpg'
+      '/images/stick-asap-warnawarni.webp'
     ]
   }
 ];

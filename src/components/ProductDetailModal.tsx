@@ -30,7 +30,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 md:p-6 bg-black/75 backdrop-grayscale overflow-y-auto select-none">
+    <div className="fixed inset-0 z-[110] flex items-start md:items-center justify-center p-0 md:p-6 bg-black/75 backdrop-grayscale overflow-y-auto select-none">
       {/* Modal Container: ZERO border radius, ZERO shadow, 1px solid hairline border */}
       <div 
         className="relative w-full max-w-6xl min-h-screen md:min-h-0 bg-white border border-primary flex flex-col md:flex-row overflow-hidden"
@@ -46,7 +46,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
         </button>
 
         {/* LEFT COLUMN (60%): Vertically stacked high-res product photos */}
-        <div className="w-full md:w-3/5 bg-surface border-b md:border-b-0 md:border-r border-hairline p-4 md:p-8 flex flex-col space-y-4 max-h-[85vh] md:overflow-y-auto">
+        <div className="w-full md:w-3/5 bg-surface border-b md:border-b-0 md:border-r border-hairline p-4 md:p-8 flex flex-col space-y-4 md:max-h-[85vh] md:overflow-y-auto">
           {/* Main Selected Image */}
           <div className="relative w-full aspect-[3/4] bg-white border border-hairline overflow-hidden">
             <img
