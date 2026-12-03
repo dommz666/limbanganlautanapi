@@ -1,5 +1,7 @@
-﻿import React, { useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
+import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface HeaderProps {
   activeTab: 'home' | 'shop' | 'journal' | 'brand' | 'safety';
@@ -18,6 +20,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenSearch,
   onSelectCategory,
 }) => {
+  const { t } = useLanguage();
   const { totalItems } = useCart();
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -41,17 +44,18 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 hover:opacity-50 transition-opacity"
-              aria-label="Toggle Menu"
+              aria-label={t("Toggle Menu")}
             >
-              <img src="/hamburger.svg" alt="Menu" className="w-6 h-6" />
+              <img src="/hamburger.svg" alt={t("Menu")} className="w-6 h-6" />
             </button>
           </div>
 
           <div className="flex-1 flex justify-end items-center gap-3">
+            <LanguageSwitcher />
             <button
               onClick={onOpenSearch}
               className="p-2 text-[#1a1a1a] hover:opacity-50 transition-opacity"
-              aria-label="Search"
+              aria-label={t("Search")}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -63,7 +67,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onOpenCart}
               className="text-[12px] font-medium tracking-[0.15em] uppercase text-[#1a1a1a] hover:opacity-50"
             >
-              CART ({totalItems})
+              {t('CART')} ({totalItems})
             </button>
           </div>
         </div>
@@ -82,9 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className={`transition-colors hover:opacity-50 h-full flex items-center ${
                   activeTab === 'shop' ? 'text-black font-semibold' : 'text-[#1a1a1a]'
                 }`}
-              >
-                SHOP
-              </button>
+              >{t("SHOP")}</button>
             </div>
             <div className="h-full flex items-center">
               <button
@@ -95,9 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className={`transition-colors hover:opacity-50 h-full flex items-center ${
                   activeTab === 'journal' ? 'text-black font-semibold' : 'text-[#1a1a1a]'
                 }`}
-              >
-                JOURNAL
-              </button>
+              >{t("JOURNAL")}</button>
             </div>
             <div className="h-full flex items-center">
               <button
@@ -108,28 +108,25 @@ export const Header: React.FC<HeaderProps> = ({
                 className={`transition-colors hover:opacity-50 h-full flex items-center ${
                   activeTab === 'brand' ? 'text-black font-semibold' : 'text-[#1a1a1a]'
                 }`}
-              >
-                THE BRAND
-              </button>
+              >{t("THE BRAND")}</button>
             </div>
           </nav>
 
           {/* Right Nav */}
           <div className="flex items-center justify-end gap-3 font-mono">
+            <LanguageSwitcher />
             {/* Search */}
             <button
               onClick={onOpenSearch}
               className="px-3 py-2 text-[13px] font-sans font-regular tracking-[0.2em] transition-colors hover:opacity-50 cursor-pointer text-[#1a1a1a] uppercase"
-            >
-              SEARCH
-            </button>
+            >{t("SEARCH")}</button>
 
             {/* Cart */}
             <button
               onClick={onOpenCart}
               className="px-4 py-2 bg-black text-white text-[12px] font-sans font-medium tracking-[0.2em] uppercase hover:bg-neutral-800 transition-colors"
             >
-              CART ({totalItems})
+              {t('CART')} ({totalItems})
             </button>
           </div>
         </div>
@@ -145,16 +142,14 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="w-full grid grid-cols-1">
           {/* Column 1: Products */}
           <div className="p-6 space-y-5">
-            <h3 className="text-[12px] font-bold tracking-[0.2em] text-black uppercase">
-              PRODUCTS
-            </h3>
+            <h3 className="text-[12px] font-bold tracking-[0.2em] text-black uppercase">{t("PRODUCTS")}</h3>
             <ul className="space-y-3 pt-1">
               {[
                 { label: 'ALL PRODUCTS', cat: 'ALL' },
                 { label: 'FLARE', cat: 'FLARE' },
                 { label: 'BOMB SMOKE', cat: 'BOMB SMOKE' },
               ].map((item) => (
-                <li key={item.label} className="flex items-center gap-2 group">
+                <li key={item.cat} className="flex items-center gap-2 group">
                   <span className="text-[16px] text-neutral-400 group-hover:text-black font-regular tracking-tighter">
                     &gt;
                   </span>
@@ -162,7 +157,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => handleCategoryClick(item.cat)}
                     className="text-[12px] font-regular tracking-[0.15em] text-black/80 hover:text-black transition-colors uppercase text-left"
                   >
-                    {item.label}
+                    {t(item.label)}
                   </button>
                 </li>
               ))}
@@ -181,36 +176,28 @@ export const Header: React.FC<HeaderProps> = ({
               setMobileMenuOpen(false);
             }}
             className="block w-full text-left py-2 font-bold text-black border-b border-black/5"
-          >
-            SHOP ALL PRODUCTS
-          </button>
+          >{t("SHOP ALL PRODUCTS")}</button>
           <button
             onClick={() => {
               setActiveTab('journal');
               setMobileMenuOpen(false);
             }}
             className="block w-full text-left py-2 font-bold text-black border-b border-black/5"
-          >
-            JOURNAL
-          </button>
+          >{t("JOURNAL")}</button>
           <button
             onClick={() => {
               setActiveTab('brand');
               setMobileMenuOpen(false);
             }}
             className="block w-full text-left py-2 font-bold text-black border-b border-black/5"
-          >
-            THE BRAND
-          </button>
+          >{t("THE BRAND")}</button>
           <button
             onClick={() => {
               setActiveTab('safety');
               setMobileMenuOpen(false);
             }}
             className="block w-full text-left py-2 font-bold text-accent border-b border-black/5"
-          >
-            SAFETY PROTOCOLS [18+]
-          </button>
+          >{t("SAFETY PROTOCOLS [18+]")}</button>
 
         </div>
       )}

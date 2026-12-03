@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext';
 import React from 'react';
 
 interface ShopByCategoriesProps {
@@ -5,6 +6,7 @@ interface ShopByCategoriesProps {
 }
 
 export const ShopByCategories: React.FC<ShopByCategoriesProps> = ({ onSelectCategory }) => {
+  const { t } = useLanguage();
   const categories = [
     {
       title: 'FLARE',
@@ -12,7 +14,7 @@ export const ShopByCategories: React.FC<ShopByCategoriesProps> = ({ onSelectCate
       image: '/images/flare-dns-karton.webp',
     },
     {
-      title: 'BOMB SMOKE',
+      title: t("BOMB SMOKE"),
       cat: 'BOMB SMOKE',
       image: '/images/smoke-bomb-5pcs.webp',
     },
@@ -22,9 +24,7 @@ export const ShopByCategories: React.FC<ShopByCategoriesProps> = ({ onSelectCate
     <section className="w-full bg-white border-b border-black/10 select-none">
       {/* Header Bar */}
       <div className="flex items-center justify-between px-4 md:px-12 py-4 md:py-6 border-b border-black/10">
-        <span className="text-[13px] font-medium tracking-[0.2em] uppercase text-[#1a1a1a]">
-          SHOP BY CATEGORIES
-        </span>
+        <span className="text-[13px] font-medium tracking-[0.2em] uppercase text-[#1a1a1a]">{t("SHOP BY CATEGORIES")}</span>
       </div>
 
       {/* 2-Column Grid */}

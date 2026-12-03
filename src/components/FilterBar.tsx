@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext';
 import React from 'react';
 import { ProductCategory } from '../types';
 import { Grid4Icon, Grid2Icon } from './Icons';
@@ -21,19 +22,18 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   setGridCols,
   onGoHome,
 }) => {
+  const { t } = useLanguage();
   return (
     <div className="w-full border-b border-black/10 bg-white select-none">
       {/* Breadcrumb from jamesboogie.com */}
       <div className="px-4 md:px-12 pt-6 pb-2 flex items-center space-x-2 text-[11px] font-mono tracking-wider uppercase text-black">
-        <button onClick={onGoHome} className="hover:opacity-50 transition-opacity">
-          HOME
-        </button>
+        <button onClick={onGoHome} className="hover:opacity-50 transition-opacity">{t("HOME")}</button>
         <span className="text-neutral-400">&gt;</span>
-        <span className="font-bold">SHOP</span>
+        <span className="font-bold">{t("SHOP")}</span>
         {activeCategory !== 'ALL' && (
           <>
             <span className="text-neutral-400">&gt;</span>
-            <span className="text-neutral-500">{activeCategory}</span>
+            <span className="text-neutral-500">{t(activeCategory)}</span>
           </>
         )}
       </div>
@@ -54,7 +54,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     : 'text-black/80 bg-white border-transparent hover:border-black/20'
                 }`}
               >
-                {category === 'ALL' ? 'ALL PRODUCTS' : category}
+                {category === 'ALL' ? t("ALL PRODUCTS") : t(category)}
               </button>
             );
           })}
@@ -62,7 +62,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
         {/* View Switcher & Catalog Count */}
         <div className="flex items-center justify-between md:justify-end space-x-4 font-mono text-[11px] text-neutral-500">
-          <span>{totalCount} PRODUCTS</span>
+          <span>{totalCount} {t("PRODUCTS")}</span>
 
           <div className="flex items-center border border-black/15">
             <button
@@ -70,8 +70,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               className={`p-1.5 transition-colors ${
                 gridCols === 2 ? 'bg-black text-white' : 'text-neutral-500 hover:text-black'
               }`}
-              title="2-Column View"
-              aria-label="2-Column View"
+              title={t("2-Column View")}
+              aria-label={t("2-Column View")}
             >
               <Grid2Icon className="w-3.5 h-3.5" />
             </button>
@@ -80,8 +80,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               className={`p-1.5 transition-colors ${
                 gridCols === 4 ? 'bg-black text-white' : 'text-neutral-500 hover:text-black'
               }`}
-              title="4-Column View"
-              aria-label="4-Column View"
+              title={t("4-Column View")}
+              aria-label={t("4-Column View")}
             >
               <Grid4Icon className="w-3.5 h-3.5" />
             </button>

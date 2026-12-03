@@ -1,18 +1,20 @@
+import { useLanguage } from '../i18n/LanguageContext';
 import React from 'react';
 
 export const TripleFeatureBanners: React.FC = () => {
+  const { t } = useLanguage();
   const cards = [
     {
-      title: 'CONTACT US',
-      desc: 'Chat langsung via WhatsApp untuk tanya stok flare, smoke bomb, dan pemesanan eceran maupun karton.',
+      title: t("CONTACT US"),
+      desc: t("Chat langsung via WhatsApp untuk tanya stok flare, smoke bomb, dan pemesanan eceran maupun karton."),
     },
     {
       title: 'LIMBANGAN LAUTAN API',
-      desc: 'Limbangan, Garut — Jawa Barat. Siap kirim jalur darat dan melayani pembayaran di tempat (COD).',
+      desc: t("Limbangan, Garut — Jawa Barat. Siap kirim jalur darat dan melayani pembayaran di tempat (COD)."),
     },
     {
-      title: 'SAFETY & PENGIRIMAN',
-      desc: 'Packing rapi, pengiriman khusus jalur darat, dan panduan pemakaian aman di area terbuka (18+).',
+      title: t("SAFETY & PENGIRIMAN"),
+      desc: t("Packing rapi, pengiriman khusus jalur darat, dan panduan pemakaian aman di area terbuka (18+)."),
     },
   ];
 

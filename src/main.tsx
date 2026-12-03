@@ -3,11 +3,12 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import './index.css'
 import { CartProvider } from './context/CartContext'
+import { LanguageProvider } from './i18n/LanguageContext'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <CartProvider>
+    <LanguageProvider><CartProvider>
       <App />
-    </CartProvider>
+    </CartProvider></LanguageProvider>
   </React.StrictMode>,
 )

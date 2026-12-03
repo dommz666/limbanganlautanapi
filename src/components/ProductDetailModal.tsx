@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext';
 import React, { useState, useEffect } from 'react';
 import { Product } from '../types';
 import { FORMAT_PRICE } from '../data/products';
@@ -10,6 +11,7 @@ interface ProductDetailModalProps {
 }
 
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product, onClose }) => {
+  const { t } = useLanguage();
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -40,7 +42,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
         <button
           onClick={onClose}
           className="md:hidden absolute top-3 right-3 z-30 p-2 bg-white border border-hairline text-primary"
-          aria-label="Close dialog"
+          aria-label={t("Close dialog")}
         >
           <CloseIcon className="w-5 h-5" />
         </button>
@@ -51,11 +53,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
           <div className="relative w-full aspect-[3/4] bg-white border border-hairline overflow-hidden">
             <img
               src={product.gallery[selectedImageIndex] || product.imagePackshot}
-              alt={`${product.name} view ${selectedImageIndex + 1}`}
+              alt={t(product.name) + " " + (selectedImageIndex + 1)}
               className="w-full h-full object-contain object-center"
             />
             <div className="absolute top-3 left-3 font-mono text-[10px] bg-black text-white px-2 py-0.5 uppercase">
-              GALLERY // 0{selectedImageIndex + 1}
+              {t("GALLERY")} // 0{selectedImageIndex + 1}
             </div>
           </div>
 
@@ -73,7 +75,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               >
                 <img
                   src={imgUrl}
-                  alt={`Thumbnail ${idx + 1}`}
+                  alt={t("Thumbnail") + " " + (idx + 1)}
                   className="w-full h-full object-cover object-center"
                 />
               </button>
@@ -81,8 +83,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
           </div>
 
           <div className="p-4 bg-white border border-hairline font-mono text-xs text-secondary leading-relaxed space-y-2">
-            <div className="text-primary font-bold uppercase tracking-wider">PRODUCT SYNOPSIS:</div>
-            <p className="font-sans text-xs text-primary/90 leading-relaxed">{product.description}</p>
+            <div className="text-primary font-bold uppercase tracking-wider">{t("PRODUCT SYNOPSIS:")}</div>
+            <p className="font-sans text-xs text-primary/90 leading-relaxed">{t(product.description)}</p>
           </div>
         </div>
 
@@ -94,9 +96,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               <button
                 onClick={onClose}
                 className="hidden md:flex items-center space-x-1 ml-auto text-xs font-mono uppercase text-secondary hover:text-primary transition-colors p-1"
-                aria-label="Close details"
+                aria-label={t("Close details")}
               >
-                <span>[ESC / CLOSE]</span>
+                <span>{t("[ESC / CLOSE]")}</span>
                 <CloseIcon className="w-4 h-4 ml-1" />
               </button>
             </div>
@@ -105,16 +107,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
             <div className="py-6 space-y-2">
               <div className="flex items-center space-x-2">
                 <span className="font-mono text-[10px] px-1.5 py-0.5 bg-surface text-primary border border-hairline uppercase">
-                  {product.category}
+                  {t(product.category)}
                 </span>
                 {isSoldOut && (
-                  <span className="font-mono text-[10px] px-1.5 py-0.5 bg-accent text-white uppercase font-bold">
-                    SOLD OUT
-                  </span>
+                  <span className="font-mono text-[10px] px-1.5 py-0.5 bg-accent text-white uppercase font-bold">{t("SOLD OUT")}</span>
                 )}
               </div>
               <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-primary tracking-tight uppercase">
-                {product.name}
+                {t(product.name)}
               </h2>
               <div className="font-mono text-xl font-bold text-primary pt-1">
                 {FORMAT_PRICE(product)}
@@ -132,7 +132,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     className="p-3 text-primary hover:bg-surface transition-colors"
-                    aria-label="Decrease quantity"
+                    aria-label={t("Decrease quantity")}
                   >
                     <MinusIcon className="w-3.5 h-3.5" />
                   </button>
@@ -142,7 +142,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                   <button
                     onClick={() => setQuantity(quantity + 1)}
                     className="p-3 text-primary hover:bg-surface transition-colors"
-                    aria-label="Increase quantity"
+                    aria-label={t("Increase quantity")}
                   >
                     <PlusIcon className="w-3.5 h-3.5" />
                   </button>
@@ -153,25 +153,21 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                   onClick={handleAddToCart}
                   className="flex-grow bg-primary text-white font-bold text-xs uppercase tracking-widest hover:bg-neutral-800 transition-colors py-3.5 px-4 text-center"
                 >
-                  ADD TO CART // RP {(product.priceIDR * quantity).toLocaleString('id-ID')}
+                  {t('ADD TO CART')} // RP {(product.priceIDR * quantity).toLocaleString('id-ID')}
                 </button>
               </div>
             ) : (
               <button
                 disabled
                 className="w-full bg-surface text-secondary border border-hairline font-mono text-xs font-bold uppercase tracking-widest py-3.5 cursor-not-allowed"
-              >
-                ARTICLE DEPLETED // SOLD OUT
-              </button>
+              >{t("ARTICLE DEPLETED // SOLD OUT")}</button>
             )}
 
             {/* Directive Box */}
             <div className="p-3 bg-white border border-accent/60 flex items-start space-x-2.5 text-accent font-mono text-[11px] leading-tight">
               <WarningIcon className="w-4 h-4 flex-shrink-0 mt-0.5 text-accent" />
               <div>
-                <span className="font-bold uppercase tracking-wider block mb-0.5">STATUTORY DIRECTIVE:</span>
-                18+ ONLY FOR PYROTECHNIC ARTICLES. OUTDOOR USE ONLY. DOMESTIC GROUND SHIPPING ONLY (HAZMAT REGULATION).
-              </div>
+                <span className="font-bold uppercase tracking-wider block mb-0.5">{t("STATUTORY DIRECTIVE:")}</span>{t("18+ ONLY FOR PYROTECHNIC ARTICLES. OUTDOOR USE ONLY. DOMESTIC GROUND SHIPPING ONLY (HAZMAT REGULATION).")}</div>
             </div>
           </div>
         </div>

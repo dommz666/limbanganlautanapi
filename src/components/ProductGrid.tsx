@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext';
 import React from 'react';
 import { Product } from '../types';
 import { ProductCard } from './ProductCard';
@@ -9,12 +10,11 @@ interface ProductGridProps {
 }
 
 export const ProductGrid: React.FC<ProductGridProps> = ({ products, onSelectProduct, gridCols }) => {
+  const { t } = useLanguage();
   if (products.length === 0) {
     return (
       <div className="w-full py-24 text-center border-b border-black/10">
-        <p className="font-mono text-xs text-neutral-400 uppercase tracking-widest">
-          [NO ARTICLES CORRESPOND TO FILTER SELECTION]
-        </p>
+        <p className="font-mono text-xs text-neutral-400 uppercase tracking-widest">{t("[NO ARTICLES CORRESPOND TO FILTER SELECTION]")}</p>
       </div>
     );
   }

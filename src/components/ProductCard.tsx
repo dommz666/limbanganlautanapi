@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext';
 import React, { useState } from 'react';
 import { Product } from '../types';
 import { FORMAT_PRICE } from '../data/products';
@@ -10,6 +11,7 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelectProduct }) => {
+  const { t } = useLanguage();
   const [isHovered, setIsHovered] = useState(false);
   const { addItem, lastAddedId } = useCart();
   const isSoldOut = product.status === 'SOLD OUT';
@@ -34,7 +36,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelectProdu
         {/* Primary Packshot Image (Static - does not swap on hover) */}
         <img
           src={product.imagePackshot}
-          alt={product.name}
+          alt={t(product.name)}
           className="absolute inset-0 w-full h-full object-cover"
           loading="lazy"
         />
@@ -42,9 +44,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelectProdu
         {/* Tag on Top Left */}
         <div className="absolute top-3 left-3 z-10">
           {isSoldOut ? (
-            <span className="font-mono text-[9px] font-bold tracking-[0.2em] bg-accent text-white px-2 py-0.5 uppercase">
-              SOLD OUT
-            </span>
+            <span className="font-mono text-[9px] font-bold tracking-[0.2em] bg-accent text-white px-2 py-0.5 uppercase">{t("SOLD OUT")}</span>
           ) : null}
         </div>
 
@@ -65,7 +65,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelectProdu
               }`}
             >
               <PlusIcon className="w-3.5 h-3.5" />
-              <span>{isJustAdded ? 'ADDED' : '+ QUICK ADD'}</span>
+              <span>{isJustAdded ? t("ADDED") : t("+ QUICK ADD")}</span>
             </button>
           </div>
         )}
@@ -75,7 +75,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelectProdu
       <div className="p-4 space-y-1.5 bg-white flex-grow flex flex-col justify-between">
         <div>
           <h3 className="text-[12px] md:text-[13px] font-medium tracking-[0.1em] text-[#1a1a1a] uppercase line-clamp-1 group-hover:opacity-60 transition-opacity mt-0.5">
-            {product.name}
+            {t(product.name)}
           </h3>
         </div>
 
@@ -83,9 +83,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelectProdu
           <span className="text-[12px] font-bold text-black">
             {FORMAT_PRICE(product)}
           </span>
-          <span className="text-[10px] text-neutral-400 group-hover:text-black transition-colors">
-            VIEW &rsaquo;
-          </span>
+          <span className="text-[10px] text-neutral-400 group-hover:text-black transition-colors">{t("VIEW ›")}</span>
         </div>
       </div>
     </div>

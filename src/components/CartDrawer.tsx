@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext';
 import React, { useEffect, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { FORMAT_AMOUNT } from '../data/products';
@@ -8,6 +9,7 @@ interface CartDrawerProps {
 }
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) => {
+  const { t } = useLanguage();
   const {
     items,
     removeItem,
@@ -46,7 +48,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
   const handleWhatsAppCheckout = () => {
     if (items.length === 0 || orderSubmitted.current) return;
     if (!isConfirmed18) {
-      alert('Silakan konfirmasi bahwa Anda berusia minimal 18 tahun.');
+      alert(t("Silakan konfirmasi bahwa Anda berusia minimal 18 tahun."));
       return;
     }
     orderSubmitted.current = true;
@@ -55,23 +57,28 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
     const name = customerName.trim() || '-';
     const address = customerAddress.trim() || '-';
 
-    let message = `Halo, saya ingin memesan:\n`;
-    message += `*Kode pesanan:* LLA-${Date.now().toString().slice(-6)}\n\n`;
-    message += `*Daftar produk:*\n`;
-    
-    items.forEach((item, index) => {
-      message += `${index + 1}. *${item.product.name}*\n`;
-      message += `   Jumlah: ${item.quantity}\n`;
-      message += `   Harga satuan: ${FORMAT_AMOUNT(item.product.priceIDR)}\n`;
-      message += `   Subtotal: ${FORMAT_AMOUNT(item.product.priceIDR * item.quantity)}\n\n`;
-    });
+    const productLines = items.map((item, index) => [
+      `${index + 1}. *${t(item.product.name).trim()}*`,
+      `   ${t('Quantity')}: ${item.quantity}`,
+      `   ${t('Unit price')}: ${FORMAT_AMOUNT(item.product.priceIDR)}`,
+      `   ${t('Subtotal')}: ${FORMAT_AMOUNT(item.product.priceIDR * item.quantity)}`,
+    ].join('\n')).join('\n\n');
 
-    message += `*Total barang:* ${totalItems} item\n`;
-    message += `*Total harga:* ${FORMAT_AMOUNT(totalPriceIDR)}\n`;
-    message += `*Nama:* ${name}\n`;
-    message += `*Alamat tujuan:* ${address}\n`;
-    message += `*Ongkir:* ${diff <= 0 ? 'Gratis, mohon konfirmasi' : 'Mohon diinformasikan'}\n`;
-    message += `\nMohon konfirmasi ketersediaan stok, ongkir, dan metode pembayaran. Terima kasih.`;
+    const message = [
+      t('Hello, I would like to order:'),
+      `*${t('Order code')}:* LLA-${Date.now().toString().slice(-6)}`,
+      '',
+      `*${t('Products')}:*`,
+      productLines,
+      '',
+      `*${t('Total items')}:* ${totalItems}`,
+      `*${t('Total price')}:* ${FORMAT_AMOUNT(totalPriceIDR)}`,
+      `*${t('Name')}:* ${name}`,
+      `*${t('Alamat tujuan')}:* ${address}`,
+      `*${t('Shipping')}:* ${t(diff <= 0 ? 'Free, please confirm' : 'Please advise')}`,
+      '',
+      t('Please confirm stock availability, shipping costs, and payment methods. Thank you.'),
+    ].join('\n');
 
     const encoded = encodeURIComponent(message);
     const waUrl = `https://wa.me/62882000489477?text=${encoded}`;
@@ -94,24 +101,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
           {/* Header */}
           <div className="p-4 border-b border-hairline flex flex-wrap gap-2 items-center justify-between bg-white shrink-0">
             <div className="flex items-center space-x-2">
-              <span className="font-extrabold text-sm uppercase tracking-tight text-primary">
-                KERANJANG
-              </span>
+              <span className="font-extrabold text-sm uppercase tracking-tight text-primary">{t("KERANJANG")}</span>
               <span className="font-mono text-xs text-secondary">
-                [{totalItems.toString().padStart(2, '0')} ITEMS]
+                [{totalItems.toString().padStart(2, '0')} {t('ITEMS')}]
               </span>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={onContinueShopping}
                 className="min-h-11 px-2.5 py-2 text-[10px] font-bold tracking-wider text-primary border border-hairline hover:border-primary transition-colors"
-              >
-                + TAMBAH BARANG
-              </button>
+              >{t("+ TAMBAH BARANG")}</button>
               <button
                 onClick={() => setIsCartOpen(false)}
                 className="min-w-11 min-h-11 flex items-center justify-center text-secondary hover:text-primary transition-colors border border-hairline hover:border-primary"
-                aria-label="Close cart"
+                aria-label={t("Close cart")}
               >
                 <CloseIcon className="w-4 h-4" />
               </button>
@@ -123,15 +126,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
           <div className="divide-y divide-hairline">
             {items.length === 0 ? (
               <div className="py-24 px-6 text-center space-y-3 font-mono">
-                <p className="text-xs text-secondary uppercase tracking-widest">
-                  [BAG IS EMPTY // NO ARTICLES SELECTED]
-                </p>
+                <p className="text-xs text-secondary uppercase tracking-widest">{t("[BAG IS EMPTY // NO ARTICLES SELECTED]")}</p>
                 <button
                   onClick={onContinueShopping}
                   className="text-xs uppercase underline text-primary hover:text-secondary"
-                >
-                  RETURN TO SHOP
-                </button>
+                >{t("RETURN TO SHOP")}</button>
               </div>
             ) : (
               items.map((item, idx) => (
@@ -140,7 +139,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                   <div className="w-20 h-24 bg-surface border border-hairline flex-shrink-0 overflow-hidden">
                     <img
                       src={item.product.imagePackshot}
-                      alt={item.product.name}
+                      alt={t(item.product.name)}
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -150,14 +149,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                     <div>
                       <div className="flex justify-between items-start">
                         <h4 className="font-bold text-xs uppercase text-primary leading-tight line-clamp-1">
-                          {item.product.name}
+                          {t(item.product.name)}
                         </h4>
                         <button
                           onClick={() => removeItem(item.product.id)}
                           className="font-mono text-[10px] text-accent hover:underline uppercase pl-2"
-                        >
-                          [REMOVE]
-                        </button>
+                        >{t("[REMOVE]")}</button>
                       </div>
                       <div className="font-mono text-xs font-semibold text-primary mt-1">
                         {FORMAT_AMOUNT(item.product.priceIDR)}
@@ -170,7 +167,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                         <button
                           onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                           className="min-w-11 min-h-11 flex items-center justify-center text-secondary hover:text-primary transition-colors hover:bg-surface touch-manipulation"
-                          aria-label="Decrease quantity"
+                          aria-label={t("Decrease quantity")}
                         >
                           <MinusIcon className="w-3 h-3" />
                         </button>
@@ -179,7 +176,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                           min="1"
                           step="1"
                           inputMode="numeric"
-                          aria-label={`Jumlah ${item.product.name}`}
+                          aria-label={`${t('Quantity')} ${t(item.product.name)}`}
                           value={item.quantity}
                           onChange={(e) => {
                             const quantity = Number(e.target.value);
@@ -192,7 +189,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                         <button
                           onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
                           className="min-w-11 min-h-11 flex items-center justify-center text-secondary hover:text-primary transition-colors hover:bg-surface touch-manipulation"
-                          aria-label="Increase quantity"
+                          aria-label={t("Increase quantity")}
                         >
                           <PlusIcon className="w-3 h-3" />
                         </button>
@@ -213,24 +210,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
             <div className="cart-checkout p-4 border-t border-primary bg-white space-y-4">
               {/* WhatsApp Checkout Fields */}
               <div className="space-y-2 border border-hairline p-3 bg-surface font-mono text-xs">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-secondary">
-                  DISPATCH REQUISITION DETAILS:
-                </div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-secondary">{t("DISPATCH REQUISITION DETAILS:")}</div>
                 <input
                   type="text"
-                  placeholder="CONSIGNEE NAME (OPTIONAL)"
+                  placeholder={t("CONSIGNEE NAME (OPTIONAL)")}
                   value={customerName}
                   autoComplete="name"
-                  aria-label="Nama pembeli"
+                  aria-label={t("Nama pembeli")}
                   onChange={(e) => setCustomerName(e.target.value)}
                   className="w-full bg-white border border-hairline px-2.5 py-2 text-base md:text-xs font-mono text-primary placeholder:text-secondary/60 focus:outline-none focus:border-primary"
                 />
                 <textarea
                   rows={2}
-                  placeholder="ALAMAT TUJUAN (JALAN, KOTA, PROVINSI)"
+                  placeholder={t("ALAMAT TUJUAN (JALAN, KOTA, PROVINSI)")}
                   value={customerAddress}
                   autoComplete="street-address"
-                  aria-label="Alamat tujuan"
+                  aria-label={t("Alamat tujuan")}
                   onChange={(e) => setCustomerAddress(e.target.value)}
                   className="w-full bg-white border border-hairline px-2.5 py-2 text-base md:text-xs font-mono text-primary placeholder:text-secondary/60 focus:outline-none focus:border-primary"
                 />
@@ -242,24 +237,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                     onChange={(e) => setIsConfirmed18(e.target.checked)}
                     className="w-3.5 h-3.5 accent-primary"
                   />
-                  <span className="text-[10px] text-secondary">
-                    CONFIRM 18+ AGE & TERMS
-                  </span>
+                  <span className="text-[10px] text-secondary">{t("CONFIRM 18+ AGE & TERMS")}</span>
                 </label>
               </div>
 
               {/* Pricing Breakdown */}
               <div className="space-y-1 font-mono text-xs">
                 <div className="flex justify-between text-secondary">
-                  <span>SUBTOTAL:</span>
+                  <span>{t("SUBTOTAL:")}</span>
                   <span>{FORMAT_AMOUNT(totalPriceIDR)}</span>
                 </div>
                 <div className="flex justify-between text-secondary">
-                  <span>DISPATCH CARRIER:</span>
-                  <span>{diff <= 0 ? 'FREE GROUND COURIER' : 'JNE / DOMESTIC GROUND'}</span>
+                  <span>{t("DISPATCH CARRIER:")}</span>
+                  <span>{diff <= 0 ? t("FREE GROUND COURIER") : t("JNE / DOMESTIC GROUND")}</span>
                 </div>
                 <div className="flex justify-between text-base font-bold text-primary pt-2 border-t border-hairline">
-                  <span>TOTAL:</span>
+                  <span>{t("TOTAL:")}</span>
                   <span>{FORMAT_AMOUNT(totalPriceIDR)}</span>
                 </div>
               </div>
@@ -272,7 +265,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                 className="w-full bg-primary text-white py-3.5 px-4 font-bold text-xs uppercase tracking-widest hover:bg-neutral-800 transition-colors flex items-center justify-center space-x-2"
               >
                 <WhatsAppIcon className="w-4 h-4 text-white" />
-                <span>{isSubmittingOrder ? 'OPENING WHATSAPP...' : 'CHECKOUT VIA WHATSAPP'}</span>
+                <span>{isSubmittingOrder ? t("OPENING WHATSAPP...") : t("CHECKOUT VIA WHATSAPP")}</span>
               </button>
 
             </div>

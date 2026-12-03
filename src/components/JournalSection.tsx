@@ -1,27 +1,29 @@
+import { useLanguage } from '../i18n/LanguageContext';
 import React from 'react';
 
 export const JournalSection: React.FC = () => {
+  const { t } = useLanguage();
   const articles = [
     {
       id: 'catalog-flare',
       title: 'RED FLARE DNS LANTERN',
       category: 'VARIAN PRODUK',
       image: '/images/flare-dns.webp',
-      synopsis: 'Lihat pilihan 1 pcs, 2 pcs, box, dan karton pada katalog produk.',
+      synopsis: t("Lihat pilihan 1 pcs, 2 pcs, box, dan karton pada katalog produk."),
     },
     {
       id: 'catalog-rocket',
       title: 'PARACHUTE ROCKET MK8',
       category: 'KATALOG FLARE',
       image: '/images/parachute-rocket-mk8.webp',
-      synopsis: 'Cek harga dan status produk di katalog, lalu tanyakan stok kepada admin.',
+      synopsis: t("Cek harga dan status produk di katalog, lalu tanyakan stok kepada admin."),
     },
     {
       id: 'catalog-smoke',
-      title: 'PRODUK ASAP',
+      title: t("PRODUK ASAP"),
       category: 'KATALOG ASAP',
       image: '/images/smoke-bomb-5pcs.webp',
-      synopsis: 'Katalog memuat tongkat asap biru dan stick asap warna-warni.',
+      synopsis: t("Katalog memuat tongkat asap biru dan stick asap warna-warni."),
     },
   ];
 
@@ -30,16 +32,10 @@ export const JournalSection: React.FC = () => {
       <div className="max-w-6xl mx-auto space-y-12">
         <div className="border-b border-hairline pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <div className="font-mono text-xs text-secondary tracking-widest uppercase">
-              LIMBANGAN LAUTAN API // INFORMASI PRODUK
-            </div>
-            <h2 className="text-3xl md:text-5xl font-black text-primary tracking-tight uppercase">
-              PRODUK & PEMESANAN
-            </h2>
+            <div className="font-mono text-xs text-secondary tracking-widest uppercase">{t("LIMBANGAN LAUTAN API // INFORMASI PRODUK")}</div>
+            <h2 className="text-3xl md:text-5xl font-black text-primary tracking-tight uppercase">{t("PRODUK & PEMESANAN")}</h2>
           </div>
-          <div className="font-mono text-xs text-secondary">
-            3 PILIHAN INFORMASI
-          </div>
+          <div className="font-mono text-xs text-secondary">{t("3 PILIHAN INFORMASI")}</div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -52,7 +48,7 @@ export const JournalSection: React.FC = () => {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-2 left-2 font-mono text-[10px] bg-black text-white px-1.5 py-0.5 uppercase">
-                  {item.category}
+                  {t(item.category)}
                 </div>
               </div>
 
