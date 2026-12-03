@@ -3,7 +3,11 @@ import { useCart } from '../context/CartContext';
 import { FORMAT_AMOUNT } from '../data/products';
 import { CloseIcon, PlusIcon, MinusIcon, WhatsAppIcon } from './Icons';
 
-export const CartDrawer: React.FC = () => {
+interface CartDrawerProps {
+  onContinueShopping: () => void;
+}
+
+export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) => {
   const {
     items,
     removeItem,
@@ -83,13 +87,21 @@ export const CartDrawer: React.FC = () => {
                 [{totalItems.toString().padStart(2, '0')} ITEMS]
               </span>
             </div>
-            <button
-              onClick={() => setIsCartOpen(false)}
-              className="p-1.5 text-secondary hover:text-primary transition-colors border border-hairline hover:border-primary"
-              aria-label="Close cart"
-            >
-              <CloseIcon className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={onContinueShopping}
+                className="px-2.5 py-2 text-[10px] font-bold tracking-wider text-primary border border-hairline hover:border-primary transition-colors"
+              >
+                LANJUT BELANJA
+              </button>
+              <button
+                onClick={() => setIsCartOpen(false)}
+                className="p-1.5 text-secondary hover:text-primary transition-colors border border-hairline hover:border-primary"
+                aria-label="Close cart"
+              >
+                <CloseIcon className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           {/* Cart Item List */}

@@ -9,7 +9,7 @@ export const ShopByCategories: React.FC<ShopByCategoriesProps> = ({ onSelectCate
     {
       title: 'FLARE',
       cat: 'FLARE',
-      image: '/images/flare-dns-box.jpg',
+      image: '/images/flare-dns-karton.jpg',
     },
     {
       title: 'BOMB SMOKE',

@@ -48,11 +48,13 @@ export function App() {
     : PRODUCTS.filter((p) => p.category === activeCategory);
 
   const handleNavigate = (tab: 'home' | 'shop' | 'journal' | 'brand' | 'safety') => {
+    setIsCartOpen(false);
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleCategorySelect = (categoryName: string) => {
+    setIsCartOpen(false);
     setActiveTab('shop');
     setActiveCategory(categoryName as ProductCategory);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -137,7 +139,7 @@ export function App() {
       />
 
       {/* Slide-over Cart Drawer */}
-      <CartDrawer />
+      <CartDrawer onContinueShopping={() => handleNavigate('shop')} />
 
       {/* Search Overlay Modal */}
       <SearchModal
