@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { FORMAT_AMOUNT } from '../data/products';
 import { CloseIcon, PlusIcon, MinusIcon, WhatsAppIcon } from './Icons';
@@ -15,24 +15,27 @@ export const CartDrawer: React.FC = () => {
   } = useCart();
 
   const [customerName, setCustomerName] = useState('');
-  const [customerLocation, setCustomerLocation] = useState('');
+  const [customerAddress, setCustomerAddress] = useState('');
   const [isConfirmed18, setIsConfirmed18] = useState(false);
+  const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
+  const orderSubmitted = useRef(false);
 
   if (!isCartOpen) return null;
 
   const FREE_SHIPPING_THRESHOLD_IDR = 750000;
   const diff = FREE_SHIPPING_THRESHOLD_IDR - totalPriceIDR;
-  const progressPercent = Math.min(100, Math.round((totalPriceIDR / FREE_SHIPPING_THRESHOLD_IDR) * 100));
 
   const handleWhatsAppCheckout = () => {
-    if (items.length === 0) return;
+    if (items.length === 0 || orderSubmitted.current) return;
     if (!isConfirmed18) {
       alert('Silakan konfirmasi bahwa Anda berusia minimal 18 tahun.');
       return;
     }
+    orderSubmitted.current = true;
+    setIsSubmittingOrder(true);
 
     const name = customerName.trim() || '-';
-    const location = customerLocation.trim() || '-';
+    const address = customerAddress.trim() || '-';
 
     let message = `Halo, saya ingin memesan:\n`;
     message += `*Kode pesanan:* LLA-${Date.now().toString().slice(-6)}\n\n`;
@@ -48,14 +51,15 @@ export const CartDrawer: React.FC = () => {
     message += `*Total barang:* ${totalItems} item\n`;
     message += `*Total harga:* ${FORMAT_AMOUNT(totalPriceIDR)}\n`;
     message += `*Nama:* ${name}\n`;
-    message += `*Kota tujuan:* ${location}\n`;
+    message += `*Alamat tujuan:* ${address}\n`;
     message += `*Ongkir:* ${diff <= 0 ? 'Gratis, mohon konfirmasi' : 'Mohon diinformasikan'}\n`;
-    message += `*Konfirmasi usia:* Saya berusia 18 tahun ke atas.\n\n`;
-    message += `Mohon konfirmasi ketersediaan stok, ongkir, dan metode pembayaran. Terima kasih.`;
+    message += `\nMohon konfirmasi ketersediaan stok, ongkir, dan metode pembayaran. Terima kasih.`;
 
     const encoded = encodeURIComponent(message);
     const waUrl = `https://wa.me/62882000489477?text=${encoded}`;
-    window.open(waUrl, '_blank');
+    // Navigate directly so mobile browsers and in-app webviews can hand off to
+    // WhatsApp without blocking a script-opened popup.
+    window.location.assign(waUrl);
   };
 
   return (
@@ -86,24 +90,6 @@ export const CartDrawer: React.FC = () => {
             >
               <CloseIcon className="w-4 h-4" />
             </button>
-          </div>
-
-          {/* Free Shipping Progress Indicator (James Boogie feature) */}
-          <div className="bg-surface p-3 border-b border-hairline font-mono text-xs">
-            <div className="flex justify-between items-center text-[10px] uppercase font-bold text-secondary mb-1.5">
-              <span>
-                {diff <= 0
-                  ? 'FREE DOMESTIC SHIPPING UNLOCKED'
-                  : `ADD ${FORMAT_AMOUNT(Math.max(0, diff))} FOR FREE SHIPPING`}
-              </span>
-              <span>{progressPercent}%</span>
-            </div>
-            <div className="w-full bg-hairline h-1.5 overflow-hidden">
-              <div
-                className="bg-primary h-full transition-all duration-150"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
           </div>
 
           {/* Cart Item List */}
@@ -198,11 +184,11 @@ export const CartDrawer: React.FC = () => {
                   onChange={(e) => setCustomerName(e.target.value)}
                   className="w-full bg-white border border-hairline px-2.5 py-1.5 text-xs font-mono uppercase text-primary placeholder:text-secondary/60 focus:outline-none focus:border-primary"
                 />
-                <input
-                  type="text"
-                  placeholder="CITY / PROVINCE (E.G. JAKARTA / BANDUNG)"
-                  value={customerLocation}
-                  onChange={(e) => setCustomerLocation(e.target.value)}
+                <textarea
+                  rows={2}
+                  placeholder="ALAMAT TUJUAN (JALAN, KOTA, PROVINSI)"
+                  value={customerAddress}
+                  onChange={(e) => setCustomerAddress(e.target.value)}
                   className="w-full bg-white border border-hairline px-2.5 py-1.5 text-xs font-mono uppercase text-primary placeholder:text-secondary/60 focus:outline-none focus:border-primary"
                 />
 
@@ -238,10 +224,11 @@ export const CartDrawer: React.FC = () => {
               {/* Primary CTA: Checkout via WhatsApp */}
               <button
                 onClick={handleWhatsAppCheckout}
+                disabled={isSubmittingOrder}
                 className="w-full bg-primary text-white py-3.5 px-4 font-bold text-xs uppercase tracking-widest hover:bg-neutral-800 transition-colors flex items-center justify-center space-x-2"
               >
                 <WhatsAppIcon className="w-4 h-4 text-white" />
-                <span>CHECKOUT VIA WHATSAPP</span>
+                <span>{isSubmittingOrder ? 'OPENING WHATSAPP...' : 'CHECKOUT VIA WHATSAPP'}</span>
               </button>
 
             </div>
