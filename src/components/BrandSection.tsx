@@ -16,7 +16,7 @@ export const BrandSection: React.FC<{ onExploreShop: () => void }> = ({ onExplor
           <div className="font-mono text-xs text-secondary">{t("LIMBANGAN, GARUT // JAWA BARAT")}</div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div>
           <div className="space-y-4 font-mono text-xs">
             <div className="text-[10px] text-secondary uppercase font-bold tracking-wider">{t("TENTANG TOKO")}</div>
             <h3 className="text-2xl font-black text-primary font-sans uppercase tracking-tight">{t("KATALOG PRODUK FLARE DAN ASAP")}</h3>
@@ -24,13 +24,6 @@ export const BrandSection: React.FC<{ onExploreShop: () => void }> = ({ onExplor
             <p className="text-secondary leading-relaxed font-sans text-sm">{t("Pilih produk di katalog, masukkan ke keranjang, lalu kirim rincian pesanan melalui WhatsApp untuk konfirmasi stok, ongkir, dan metode pembayaran.")}</p>
           </div>
 
-          <div className="aspect-[4/3] bg-surface border border-hairline overflow-hidden">
-            <img
-              src="/images/flare-dns-box.jpeg"
-              alt={t("Produk Red Flare DNS Lantern")}
-              className="w-full h-full object-contain object-center bg-black"
-            />
-          </div>
         </div>
 
         <div className="border border-hairline p-6 md:p-10 bg-surface space-y-6">
