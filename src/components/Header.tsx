@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({
             setMegaMenuOpen(false);
             setMobileMenuOpen(false);
           }}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[104px] min-[375px]:w-32 sm:w-40 lg:w-44 hover:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[88px] min-[375px]:w-28 sm:w-32 lg:w-36 hover:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           aria-label="Limbangan Lautan Api"
         >
           {/* Frame the artwork without the empty space in the original portrait file. */}
