@@ -1,7 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import React, { useEffect, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { FORMAT_AMOUNT } from '../data/products';
+import { FORMAT_AMOUNT, FORMAT_PRICE } from '../data/products';
 import { CloseIcon, PlusIcon, MinusIcon, WhatsAppIcon } from './Icons';
 
 interface CartDrawerProps {
@@ -43,7 +43,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
   if (!isCartOpen) return null;
 
   const FREE_SHIPPING_THRESHOLD_IDR = 750000;
-  const diff = FREE_SHIPPING_THRESHOLD_IDR - totalPriceIDR;
+  const diff = totalPriceIDR === null ? Infinity : FREE_SHIPPING_THRESHOLD_IDR - totalPriceIDR;
 
   const handleWhatsAppCheckout = () => {
     if (items.length === 0 || orderSubmitted.current) return;
@@ -61,7 +61,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
       `${index + 1}. *${t(item.product.name).trim()}*`,
       `   ${t('Quantity')}: ${item.quantity}`,
       `   ${t('Unit price')}: ${FORMAT_AMOUNT(item.product.priceIDR)}`,
-      `   ${t('Subtotal')}: ${FORMAT_AMOUNT(item.product.priceIDR * item.quantity)}`,
+      `   ${t('Subtotal')}: ${FORMAT_PRICE(item.product, item.quantity)}`,
     ].join('\n')).join('\n\n');
 
     const message = [
@@ -196,7 +196,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
                       </div>
 
                       <span className="font-mono text-xs font-bold text-primary">
-                        {FORMAT_AMOUNT(item.product.priceIDR * item.quantity)}
+                        {FORMAT_PRICE(item.product, item.quantity)}
                       </span>
                     </div>
                   </div>

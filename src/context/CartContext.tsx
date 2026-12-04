@@ -8,7 +8,7 @@ interface CartContextType {
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   totalItems: number;
-  totalPriceIDR: number;
+  totalPriceIDR: number | null;
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
   lastAddedId: string | null;
@@ -94,8 +94,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPriceIDR = items.reduce(
-    (sum, item) => sum + item.product.priceIDR * item.quantity,
+  const totalPriceIDR = items.reduce<number | null>(
+    (sum, item) => sum === null || item.product.priceIDR === null ? null : sum + item.product.priceIDR * item.quantity,
     0
   );
   return (

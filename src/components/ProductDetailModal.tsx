@@ -153,7 +153,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                   onClick={handleAddToCart}
                   className="flex-grow bg-primary text-white font-bold text-xs uppercase tracking-widest hover:bg-neutral-800 transition-colors py-3.5 px-4 text-center"
                 >
-                  {t('ADD TO CART')} // RP {(product.priceIDR * quantity).toLocaleString('id-ID')}
+                  {t('ADD TO CART')}{product.priceIDR !== null && ` // ${FORMAT_PRICE(product, quantity)}`}
                 </button>
               </div>
             ) : (

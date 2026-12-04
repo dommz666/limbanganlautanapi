@@ -167,6 +167,7 @@ export const Header: React.FC<HeaderProps> = ({
                 { label: 'ALL PRODUCTS', cat: 'ALL' },
                 { label: 'FLARE', cat: 'FLARE' },
                 { label: 'BOMB SMOKE', cat: 'BOMB SMOKE' },
+                { label: 'GATLING GUN', cat: 'GATLING GUN' },
               ].map((item) => (
                 <li key={item.cat} className="flex items-center gap-2 group">
                   <span className="text-[16px] text-neutral-400 group-hover:text-black font-regular tracking-tighter">

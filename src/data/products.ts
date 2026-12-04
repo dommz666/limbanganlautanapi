@@ -84,13 +84,33 @@ export const PRODUCTS: Product[] = [
     gallery: [
       '/images/stick-asap-warna-warni.jpeg'
     ]
-  }
+  },
+  {
+    id: 'gatling-gun-pegasus-285',
+    name: 'GATLING GUN PEGASUS 285 SHOOT',
+    category: 'GATLING GUN',
+    priceIDR: null,
+    status: 'AVAILABLE',
+    description: 'Gatling Gun Pegasus 285 Shoot.',
+    imagePackshot: '/images/gatling-gun-pegasus-285-shoot.jpeg',
+    gallery: ['/images/gatling-gun-pegasus-285-shoot.jpeg'],
+  },
+  {
+    id: 'gatling-gun-top-bazooka-668',
+    name: 'GATLING GUN TOP BAZOOKA 668 SHOOT',
+    category: 'GATLING GUN',
+    priceIDR: null,
+    status: 'AVAILABLE',
+    description: 'Gatling Gun Top Bazooka 668 Shoot.',
+    imagePackshot: '/images/gatling-gun-top-bazooka-668-shoot.jpeg',
+    gallery: ['/images/gatling-gun-top-bazooka-668-shoot.jpeg'],
+  },
 ];
 
-export const FORMAT_PRICE = (product: Product): string => {
-  return 'Rp ' + product.priceIDR.toLocaleString('id-ID');
+export const FORMAT_PRICE = (product: Product, quantity = 1): string => {
+  return FORMAT_AMOUNT(product.priceIDR === null ? null : product.priceIDR * quantity);
 };
 
-export const FORMAT_AMOUNT = (amountIDR: number): string => {
-  return 'Rp ' + amountIDR.toLocaleString('id-ID');
+export const FORMAT_AMOUNT = (amountIDR: number | null): string => {
+  return amountIDR === null ? '' : 'Rp ' + amountIDR.toLocaleString('id-ID');
 };

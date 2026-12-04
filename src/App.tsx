@@ -22,6 +22,7 @@ const CATEGORIES: ProductCategory[] = [
   'ALL',
   'FLARE',
   'BOMB SMOKE',
+  'GATLING GUN',
 ];
 
 export function App() {
