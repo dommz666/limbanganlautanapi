@@ -48,7 +48,7 @@ export const translations: Record<string, { en: string; id: string }> = {
     "id": "PRODUK PILIHAN"
   },
   "BOMB SMOKE": {
-    "en": "SMOKE BOMBS",
+    "en": "SMOKE BOMB",
     "id": "BOM ASAP"
   },
   "ABOUT": {
@@ -220,8 +220,8 @@ export const translations: Record<string, { en: string; id: string }> = {
     "id": "DETAIL PENGIRIMAN:"
   },
   "CONSIGNEE NAME (OPTIONAL)": {
-    "en": "RECIPIENT NAME (OPTIONAL)",
-    "id": "NAMA PENERIMA (OPSIONAL)"
+    "en": "RECIPIENT NAME",
+    "id": "NAMA PENERIMA"
   },
   "ALAMAT TUJUAN (JALAN, KOTA, PROVINSI)": {
     "en": "DELIVERY ADDRESS (STREET, CITY, PROVINCE)",
