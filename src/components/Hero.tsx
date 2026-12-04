@@ -17,7 +17,7 @@ export const Hero: React.FC = () => {
           controls
           preload="auto"
           poster="/videos/hero-homepage-poster.jpg"
-          className="block w-full h-full object-contain"
+          className="block h-full w-full object-cover sm:object-contain"
         >
           <source src="/videos/vid-depan.mp4" type="video/mp4" />
           Browser Anda tidak mendukung pemutaran video.
