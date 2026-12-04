@@ -57,11 +57,11 @@ export const FeaturedCarousel: React.FC<FeaturedCarouselProps> = ({ products, on
             className="flex-none w-[75vw] sm:w-[45vw] md:w-[28vw] lg:w-[22vw] snap-start bg-white flex flex-col justify-between group cursor-pointer"
           >
             {/* Image Container */}
-            <div className="relative aspect-[3/4] bg-neutral-100 overflow-hidden">
+            <div className="relative bg-black overflow-hidden">
               <img
                 src={product.imagePackshot}
                 alt={t(product.name)}
-                className="w-full h-full object-cover"
+                className="block aspect-square w-full object-contain object-center"
                 loading="lazy"
               />
 
@@ -72,7 +72,7 @@ export const FeaturedCarousel: React.FC<FeaturedCarouselProps> = ({ products, on
                   e.stopPropagation();
                   addItem(product);
                 }}
-                className="absolute bottom-0 left-0 right-0 py-2.5 bg-black text-white text-[11px] font-sans font-medium tracking-[0.2em] uppercase translate-y-0 lg:translate-y-full group-hover:translate-y-0 transition-transform duration-200"
+                className="relative lg:absolute bottom-0 left-0 right-0 w-full py-2.5 bg-black text-white text-[11px] font-sans font-medium tracking-[0.2em] uppercase translate-y-0 lg:translate-y-full group-hover:translate-y-0 transition-transform duration-200"
               >{t("+ QUICK ADD")}</button>
             </div>
 

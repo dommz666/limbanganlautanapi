@@ -16,7 +16,7 @@ export const ShopByCategories: React.FC<ShopByCategoriesProps> = ({ onSelectCate
     {
       title: t("BOMB SMOKE"),
       cat: 'BOMB SMOKE',
-      image: '/images/smoke-bomb-5pcs.webp',
+      image: '/images/stick-asap-warna-warni.jpeg',
     },
   ];
 

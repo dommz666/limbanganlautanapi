@@ -50,7 +50,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
         {/* LEFT COLUMN (60%): Vertically stacked high-res product photos */}
         <div className="w-full md:w-3/5 bg-surface border-b md:border-b-0 md:border-r border-hairline p-4 md:p-8 flex flex-col space-y-4 md:max-h-[85vh] md:overflow-y-auto">
           {/* Main Selected Image */}
-          <div className="relative w-full aspect-[3/4] bg-white border border-hairline overflow-hidden">
+          <div className="relative w-full aspect-square bg-black border border-hairline overflow-hidden">
             <img
               src={product.gallery[selectedImageIndex] || product.imagePackshot}
               alt={t(product.name) + " " + (selectedImageIndex + 1)}
@@ -67,7 +67,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               <button
                 key={idx}
                 onClick={() => setSelectedImageIndex(idx)}
-                className={`relative aspect-[3/4] border overflow-hidden transition-all ${
+                className={`relative aspect-square bg-black border overflow-hidden transition-all ${
                   selectedImageIndex === idx
                     ? 'border-primary ring-1 ring-primary'
                     : 'border-hairline opacity-70 hover:opacity-100'
@@ -76,7 +76,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                 <img
                   src={imgUrl}
                   alt={t("Thumbnail") + " " + (idx + 1)}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-contain object-center"
                 />
               </button>
             ))}

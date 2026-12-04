@@ -20,9 +20,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 80000,
     status: 'AVAILABLE',
     description: 'RED FLARE DNS Lantern, varian isi 2 pcs.',
-    imagePackshot: '/images/flare-dns-2pcs.webp',
+    imagePackshot: '/images/flare-dns-2pcs.webp.jpeg',
     gallery: [
-      '/images/flare-dns-2pcs.webp'
+      '/images/flare-dns-2pcs.webp.jpeg'
     ],
   },
   {
@@ -32,9 +32,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 140000,
     status: 'AVAILABLE',
     description: 'RED FLARE DNS Lantern dalam kemasan box.',
-    imagePackshot: '/images/flare-dns-box.webp',
+    imagePackshot: '/images/flare-dns-box.jpeg',
     gallery: [
-      '/images/flare-dns-box.webp'
+      '/images/flare-dns-box.jpeg'
     ],
   },
   {
@@ -56,9 +56,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 65000,
     status: 'AVAILABLE',
     description: 'Parachute Rocket MK8.',
-    imagePackshot: '/images/parachute-rocket-mk8.webp',
+    imagePackshot: '/images/parachute-rocket-mk8.jpeg',
     gallery: [
-      '/images/parachute-rocket-mk8.webp'
+      '/images/parachute-rocket-mk8.jpeg'
     ]
   },
   {
@@ -80,9 +80,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 50000,
     status: 'AVAILABLE',
     description: 'Stick asap warna-warni.',
-    imagePackshot: '/images/stick-asap-warnawarni.webp',
+    imagePackshot: '/images/stick-asap-warna-warni.jpeg',
     gallery: [
-      '/images/stick-asap-warnawarni.webp'
+      '/images/stick-asap-warna-warni.jpeg'
     ]
   }
 ];

@@ -31,13 +31,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelectProdu
       onMouseLeave={() => setIsHovered(false)}
       className="group relative bg-white flex flex-col cursor-pointer border-b border-r border-black/10 select-none"
     >
-      {/* 3:4 Aspect Ratio Image Container matching jamesboogie.com */}
-      <div className="relative w-full aspect-[3/4] bg-neutral-100 overflow-hidden">
+      {/* Square frame keeps the full catalog photo visible at every screen size. */}
+      <div className="relative w-full bg-black overflow-hidden">
         {/* Primary Packshot Image (Static - does not swap on hover) */}
         <img
           src={product.imagePackshot}
           alt={t(product.name)}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="block aspect-square w-full object-contain object-center"
           loading="lazy"
         />
 
@@ -51,7 +51,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelectProdu
         {/* Quick Add Bar (Revealed at bottom of image on hover) */}
         {!isSoldOut && (
           <div
-            className={`absolute bottom-0 left-0 right-0 z-20 transition-transform duration-200 ease-out ${
+            className={`relative lg:absolute bottom-0 left-0 right-0 z-20 transition-transform duration-200 ease-out ${
               isHovered ? 'translate-y-0' : 'translate-y-0 lg:translate-y-full'
             }`}
           >

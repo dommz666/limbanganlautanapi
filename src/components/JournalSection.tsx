@@ -15,14 +15,14 @@ export const JournalSection: React.FC = () => {
       id: 'catalog-rocket',
       title: 'PARACHUTE ROCKET MK8',
       category: 'KATALOG FLARE',
-      image: '/images/parachute-rocket-mk8.webp',
+      image: '/images/parachute-rocket-mk8.jpeg',
       synopsis: t("Cek harga dan status produk di katalog, lalu tanyakan stok kepada admin."),
     },
     {
       id: 'catalog-smoke',
       title: t("PRODUK ASAP"),
       category: 'KATALOG ASAP',
-      image: '/images/smoke-bomb-5pcs.webp',
+      image: '/images/stick-asap-warna-warni.jpeg',
       synopsis: t("Katalog memuat tongkat asap biru dan stick asap warna-warni."),
     },
   ];
@@ -45,7 +45,7 @@ export const JournalSection: React.FC = () => {
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain object-center bg-black"
                 />
                 <div className="absolute top-2 left-2 font-mono text-[10px] bg-black text-white px-1.5 py-0.5 uppercase">
                   {t(item.category)}

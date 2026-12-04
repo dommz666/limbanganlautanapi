@@ -105,11 +105,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onSel
                   onClick={() => handleSelect(product)}
                   className="border border-hairline hover:border-primary bg-white p-3 cursor-pointer group transition-colors"
                 >
-                  <div className="aspect-[4/5] bg-surface overflow-hidden border border-hairline mb-3">
+                    <div className="aspect-square bg-black overflow-hidden border border-hairline mb-3">
                     <img
                       src={product.imagePackshot}
                       alt={t(product.name)}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-150"
+                      className="w-full h-full object-contain object-center"
                     />
                   </div>
                   <h4 className="font-bold text-xs uppercase text-primary line-clamp-1 mt-0.5">

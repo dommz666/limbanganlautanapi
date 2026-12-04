@@ -136,11 +136,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onContinueShopping }) =>
               items.map((item, idx) => (
                 <div key={`${item.product.id}-${idx}`} className="p-4 flex space-x-4 bg-white">
                   {/* Thumbnail: sharp corners, hairline border */}
-                  <div className="w-20 h-24 bg-surface border border-hairline flex-shrink-0 overflow-hidden">
+                    <div className="w-20 h-20 bg-black border border-hairline flex-shrink-0 overflow-hidden">
                     <img
                       src={item.product.imagePackshot}
                       alt={t(item.product.name)}
-                      className="w-full h-full object-cover"
+                        className="w-full h-full object-contain object-center"
                     />
                   </div>
 
