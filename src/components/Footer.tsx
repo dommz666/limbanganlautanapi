@@ -17,7 +17,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h2 className="text-base md:text-lg font-bold uppercase tracking-wider font-sans">
               LIMBANGAN LAUTAN API
             </h2>
-            <p className="text-xs text-neutral-400 font-sans leading-relaxed max-w-xs">{t("Rock n Roll Fire Works Store — 2025. Penyedia flare, parachute rocket, dan smoke bomb. Limbangan, Garut — Jawa Barat.")}</p>
           </div>
 
           {/* Col 2: Menu */}

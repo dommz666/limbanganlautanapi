@@ -11,7 +11,7 @@ export const TripleFeatureBanners: React.FC = () => {
     {
       title: 'LIMBANGAN LAUTAN API',
       image: '/images/aboutpg.jpg',
-      desc: t("Limbangan, Garut — Jawa Barat. Siap kirim jalur darat dan melayani pembayaran di tempat (COD)."),
+      desc: t("Rock n Roll Fire Works Store — 2025. Penyedia flare, parachute rocket, dan smoke bomb. Limbangan, Garut — Jawa Barat."),
     },
     {
       title: t("SAFETY & PENGIRIMAN"),
