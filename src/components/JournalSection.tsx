@@ -8,7 +8,7 @@ export const JournalSection: React.FC = () => {
       id: 'catalog-flare',
       title: 'RED FLARE DNS LANTERN',
       category: 'VARIAN PRODUK',
-      image: '/images/flare-dns.webp',
+      image: '/images/flare-dns.webp.jpeg',
       synopsis: t("Lihat pilihan 1 pcs, 2 pcs, box, dan karton pada katalog produk."),
     },
     {

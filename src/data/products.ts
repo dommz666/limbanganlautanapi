@@ -8,9 +8,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 40000,
     status: 'AVAILABLE',
     description: 'RED FLARE DNS Lantern, varian isi 1 pcs.',
-    imagePackshot: '/images/flare-dns.webp',
+    imagePackshot: '/images/flare-dns.webp.jpeg',
     gallery: [
-      '/images/flare-dns.webp'
+      '/images/flare-dns.webp.jpeg'
     ],
   },
   {
@@ -68,9 +68,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 55000,
     status: 'AVAILABLE',
     description: 'Tongkat asap warna biru.',
-    imagePackshot: '/images/tongkat-asap-biru.webp',
+    imagePackshot: '/images/tongkat-asap-biru.jpeg',
     gallery: [
-      '/images/tongkat-asap-biru.webp'
+      '/images/tongkat-asap-biru.jpeg'
     ]
   },
   {
