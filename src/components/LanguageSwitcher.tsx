@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage, Language } from '../i18n/LanguageContext';
 
-export function LanguageSwitcher({ mobile = false, compact = false }: { mobile?: boolean; compact?: boolean }) {
+export function LanguageSwitcher({ mobile = false, compact = false, dark = false }: { mobile?: boolean; compact?: boolean; dark?: boolean }) {
   const { language, setLanguage } = useLanguage();
   const menuRef = useRef<HTMLDetailsElement>(null);
 
@@ -31,7 +31,7 @@ export function LanguageSwitcher({ mobile = false, compact = false }: { mobile?:
       <details ref={menuRef} className="language-picker relative shrink-0 group/language">
         <summary
           aria-label={language === 'en' ? 'Choose language' : 'Pilih bahasa'}
-          className="list-none min-h-11 flex items-center gap-1.5 px-2 cursor-pointer text-black/75 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className={`list-none min-h-11 flex items-center gap-1.5 px-2 cursor-pointer ${dark ? 'text-white/90 hover:text-white' : 'text-black/75 hover:text-black'} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`}
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
@@ -43,7 +43,7 @@ export function LanguageSwitcher({ mobile = false, compact = false }: { mobile?:
             <path d="m3 4.5 3 3 3-3" />
           </svg>
         </summary>
-        <div className={`absolute top-full ${compact ? 'left-0' : '-right-4'} mt-2 w-56 max-w-[calc(100vw-2rem)] border border-black/10 bg-white p-2`}>
+        <div className={`absolute top-full ${compact ? 'left-0' : '-right-4'} mt-2 w-56 max-w-[calc(100vw-2rem)] border border-black/10 bg-white text-black p-2`}>
           <p className="px-3 pt-2 pb-3 text-[10px] uppercase tracking-[0.18em] text-black/45">
             {language === 'en' ? 'Select language' : 'Pilih bahasa'}
           </p>
@@ -75,7 +75,8 @@ export function LanguageSwitcher({ mobile = false, compact = false }: { mobile?:
       aria-label={language === 'en' ? 'Language' : 'Bahasa'}
       value={language}
       onChange={event => setLanguage(event.target.value as Language)}
-      className="min-h-11 max-w-[105px] bg-transparent border border-black/15 px-1 text-base lg:text-xs cursor-pointer"
+      className={`min-h-11 max-w-[105px] border px-1 text-base lg:text-xs cursor-pointer ${dark ? 'bg-black text-white border-white/40' : 'bg-transparent border-black/15'}`}
+      style={{ colorScheme: dark ? 'dark' : 'light' }}
     >
       <option value="en">English</option>
       <option value="id">Indonesia</option>
