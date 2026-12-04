@@ -10,6 +10,7 @@ export const TripleFeatureBanners: React.FC = () => {
     },
     {
       title: 'LIMBANGAN LAUTAN API',
+      image: '/images/aboutpg.jpg',
       desc: t("Limbangan, Garut — Jawa Barat. Siap kirim jalur darat dan melayani pembayaran di tempat (COD)."),
     },
     {
@@ -26,6 +27,17 @@ export const TripleFeatureBanners: React.FC = () => {
             key={c.title}
             className="aspect-[4/5] md:aspect-[3/4] lg:aspect-[4/5] relative block overflow-hidden bg-black cursor-default"
           >
+            {c.image && (
+              <>
+                <img
+                  src={c.image}
+                  alt="Interior toko Limbangan Lautan Api"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+              </>
+            )}
             {/* Bottom Content */}
             <div className="absolute inset-0 p-8 flex flex-col justify-end text-white space-y-2">
               <h3 className="text-xl md:text-2xl font-bold uppercase tracking-wider">
