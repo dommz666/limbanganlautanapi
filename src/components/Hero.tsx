@@ -5,7 +5,7 @@ export const Hero: React.FC = () => {
     <section
       className="w-full bg-black pt-20"
     >
-      <div className="relative mx-auto w-full max-w-[1000px] aspect-[1000/560] overflow-hidden">
+      <div className="relative mx-auto w-full aspect-[9/16] max-h-[calc(100svh-5rem)] overflow-hidden bg-black sm:aspect-[1000/560] sm:max-h-none sm:max-w-[1000px]">
         <video
           width={1000}
           height={560}
@@ -19,7 +19,7 @@ export const Hero: React.FC = () => {
           poster="/videos/hero-homepage-poster.jpg"
           className="block w-full h-full object-contain"
         >
-          <source src="/videos/hero-homepage.mp4" type="video/mp4" />
+          <source src="/videos/vid-depan.mp4" type="video/mp4" />
           Browser Anda tidak mendukung pemutaran video.
         </video>
 
