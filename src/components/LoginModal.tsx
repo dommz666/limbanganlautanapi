@@ -113,7 +113,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
               <CheckIcon className="w-6 h-6" />
             </div>
             <p className="font-bold uppercase text-primary">[CREDENTIALS VERIFIED]</p>
-            <p className="text-secondary text-[11px]">WELCOME TO LIMBANGAN LAUTAN API POP MILITARY DIVISION.</p>
+            <p className="text-secondary text-[11px]">WELCOME TO LIMBANGAN LAUTAN API.</p>
           </div>
         )}
       </div>
