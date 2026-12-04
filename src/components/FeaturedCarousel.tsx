@@ -73,7 +73,7 @@ export const FeaturedCarousel: React.FC<FeaturedCarouselProps> = ({ products, on
                   addItem(product);
                 }}
                 className="relative lg:absolute bottom-0 left-0 right-0 w-full py-2.5 bg-black text-white text-[11px] font-sans font-medium tracking-[0.2em] uppercase translate-y-0 lg:translate-y-full group-hover:translate-y-0 transition-transform duration-200"
-              >{t("+ QUICK ADD")}</button>
+              >{t(product.status === 'SOLD OUT' ? 'SOLD OUT' : '+ QUICK ADD')}</button>
             </div>
 
             {/* Info */}

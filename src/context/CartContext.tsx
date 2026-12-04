@@ -27,7 +27,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const savedItems = JSON.parse(saved) as CartItem[];
       return savedItems.reduce<CartItem[]>((normalizedItems, item) => {
         const currentProduct = PRODUCTS.find(product => product.id === item.product?.id);
-        if (!currentProduct || !Number.isSafeInteger(item.quantity) || item.quantity < 1) return normalizedItems;
+        if (!currentProduct || currentProduct.status === 'SOLD OUT' || !Number.isSafeInteger(item.quantity) || item.quantity < 1) return normalizedItems;
         const existing = normalizedItems.find(({ product }) => product.id === item.product.id);
         if (existing) {
           existing.quantity += item.quantity;
@@ -53,7 +53,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [items]);
 
   const addItem = (product: Product, quantity = 1) => {
-    if (product.status === 'SOLD OUT') return;
+    const currentProduct = PRODUCTS.find(item => item.id === product.id);
+    if (!currentProduct || currentProduct.status === 'SOLD OUT') return;
+    product = currentProduct;
     
     setItems(prev => {
       const existing = prev.find(item => item.product.id === product.id);
