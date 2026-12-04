@@ -18,7 +18,7 @@ export const Hero: React.FC = () => {
       video.muted = true;
       video.src = source;
       video.load();
-      // Autoplay may be blocked by battery/data-saving settings; controls stay available.
+      // Keep the poster visible if battery/data-saving settings block autoplay.
       void video.play().catch(() => {});
     };
 
@@ -46,7 +46,6 @@ export const Hero: React.FC = () => {
           loop
           muted
           playsInline
-          controls
           preload="metadata"
           poster="/videos/hero-responsive-poster.webp"
           className="block h-full w-full object-cover"
