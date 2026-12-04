@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage, Language } from '../i18n/LanguageContext';
 
-export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
+export function LanguageSwitcher({ mobile = false, compact = false }: { mobile?: boolean; compact?: boolean }) {
   const { language, setLanguage } = useLanguage();
   const menuRef = useRef<HTMLDetailsElement>(null);
 
@@ -38,12 +38,12 @@ export function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
             <ellipse cx="12" cy="12" rx="4" ry="9" />
             <path d="M3 12h18" />
           </svg>
-          <span className="text-[11px] font-semibold tracking-wider">{language.toUpperCase()}</span>
-          <svg className="transition-transform group-open/language:rotate-180" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true">
+          <span className={compact ? 'sr-only' : 'text-[11px] font-semibold tracking-wider'}>{language.toUpperCase()}</span>
+          <svg className={compact ? 'hidden' : 'transition-transform group-open/language:rotate-180'} width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true">
             <path d="m3 4.5 3 3 3-3" />
           </svg>
         </summary>
-        <div className="absolute top-full -right-4 mt-2 w-56 max-w-[calc(100vw-2rem)] border border-black/10 bg-white p-2">
+        <div className={`absolute top-full ${compact ? 'left-0' : '-right-4'} mt-2 w-56 max-w-[calc(100vw-2rem)] border border-black/10 bg-white p-2`}>
           <p className="px-3 pt-2 pb-3 text-[10px] uppercase tracking-[0.18em] text-black/45">
             {language === 'en' ? 'Select language' : 'Pilih bahasa'}
           </p>

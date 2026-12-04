@@ -37,10 +37,25 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className={`fixed top-0 left-0 right-0 z-[100] w-full transition-all duration-300 ease-in-out transform-gpu border-b border-black/5 shadow-sm select-none ${isAtTop ? 'bg-white/80 backdrop-blur-sm' : 'bg-white'}`}>
       {/* Main Bar */}
-      <div className="mx-auto px-4 md:px-8 lg:px-12 flex h-20 items-center">
+      <div className="relative mx-auto px-4 md:px-8 lg:px-12 flex h-20 items-center">
+        <button
+          type="button"
+          onClick={() => {
+            setActiveTab('home');
+            setMegaMenuOpen(false);
+            setMobileMenuOpen(false);
+          }}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[104px] min-[375px]:w-32 sm:w-40 lg:w-44 hover:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          aria-label="Limbangan Lautan Api"
+        >
+          {/* Frame the artwork without the empty space in the original portrait file. */}
+          <svg viewBox="0 520 1086 455" className="block w-full" role="img" aria-label="Limbangan Lautan Api — Rock N Roll Fire Works Store">
+            <image href="/images/logo-limbangan.png" width="1086" height="1448" />
+          </svg>
+        </button>
         {/* Mobile View (< lg) */}
         <div className="flex w-full items-center lg:hidden h-full">
-          <div className="flex-1">
+          <div className="flex-1 flex items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 hover:opacity-50 transition-opacity"
@@ -48,10 +63,10 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <img src="/hamburger.svg" alt={t("Menu")} className="w-6 h-6" />
             </button>
+            <LanguageSwitcher mobile compact />
           </div>
 
-          <div className="flex-1 flex justify-end items-center gap-3">
-            <LanguageSwitcher mobile />
+          <div className="flex-1 flex justify-end items-center gap-1">
             <button
               onClick={onOpenSearch}
               className="p-2 text-[#1a1a1a] hover:opacity-50 transition-opacity"
@@ -65,9 +80,14 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={onOpenCart}
-              className="text-[12px] font-medium tracking-[0.15em] uppercase text-[#1a1a1a] hover:opacity-50"
+              className="min-h-11 flex items-center gap-1 p-1 text-[11px] font-medium text-[#1a1a1a] hover:opacity-50"
+              aria-label={`${t('CART')} (${totalItems})`}
             >
-              {t('CART')} ({totalItems})
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M5 7h14l1 14H4L5 7Z" />
+                <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+              </svg>
+              <span>({totalItems})</span>
             </button>
           </div>
         </div>
