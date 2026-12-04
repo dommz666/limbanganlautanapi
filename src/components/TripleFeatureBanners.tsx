@@ -6,7 +6,6 @@ export const TripleFeatureBanners: React.FC = () => {
   const cards = [
     {
       title: t("CONTACT US"),
-      desc: t("Chat langsung via WhatsApp untuk tanya stok flare, smoke bomb, dan pemesanan eceran maupun karton."),
     },
     {
       title: 'LIMBANGAN LAUTAN API',
@@ -15,7 +14,6 @@ export const TripleFeatureBanners: React.FC = () => {
     },
     {
       title: t("SAFETY & PENGIRIMAN"),
-      desc: t("Packing rapi, pengiriman khusus jalur darat, dan panduan pemakaian aman di area terbuka (18+)."),
     },
   ];
 
@@ -38,14 +36,15 @@ export const TripleFeatureBanners: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
               </>
             )}
-            {/* Bottom Content */}
-            <div className="absolute inset-0 p-8 flex flex-col justify-end text-white space-y-2">
+            <div className={`absolute inset-0 p-8 flex flex-col text-white space-y-2 ${c.image ? 'justify-end' : 'items-center justify-center text-center'}`}>
               <h3 className="text-xl md:text-2xl font-bold uppercase tracking-wider">
                 {c.title}
               </h3>
-              <p className="text-xs text-neutral-300 font-sans leading-relaxed max-w-xs">
-                {c.desc}
-              </p>
+              {c.desc && (
+                <p className="text-xs text-neutral-300 font-sans leading-relaxed max-w-xs">
+                  {c.desc}
+                </p>
+              )}
             </div>
           </div>
         ))}
