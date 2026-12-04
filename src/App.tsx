@@ -85,8 +85,8 @@ export function App() {
       <main className="flex-grow">
         {activeTab === 'home' && (
           <>
-            {/* Section 1: Full-HD Hero Video */}
-            <Hero isAtTop={isAtTop} />
+            {/* Section 1: Responsive 1000 x 560 Hero Video */}
+            <Hero />
 
             {/* Section 2: FEATURED PRODUCTS Horizontal Carousel */}
             <FeaturedCarousel

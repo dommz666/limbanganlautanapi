@@ -1,32 +1,28 @@
 import React from 'react';
 
-interface HeroProps {
-  isAtTop: boolean;
-}
-
-export const Hero: React.FC<HeroProps> = ({ isAtTop }) => {
+export const Hero: React.FC = () => {
   return (
     <section
-      className={`relative w-full bg-neutral-900 overflow-hidden select-none transition-[height] duration-700 ease-in-out ${
-        isAtTop ? 'h-[100svh]' : 'h-[70svh] min-h-[28rem]'
-      }`}
+      className="w-full bg-black pt-20"
     >
-      {/* Full-HD Hero Background Video */}
-      <div className="absolute inset-0 z-0">
+      <div className="relative mx-auto w-full max-w-[1000px] aspect-[1000/560] overflow-hidden">
         <video
+          width={1000}
+          height={560}
+          aria-label="Video Limbangan Lautan Api"
           autoPlay
           loop
           muted
           playsInline
+          controls
           preload="auto"
-          poster="/videos/hero-poster.webp"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          poster="/videos/hero-homepage-poster.jpg"
+          className="block w-full h-full object-contain"
         >
-          <source src="/videos/hero-banner.mp4" type="video/mp4" />
+          <source src="/videos/hero-homepage.mp4" type="video/mp4" />
+          Browser Anda tidak mendukung pemutaran video.
         </video>
 
-        {/* Subtle Gradient Overlay */}
-        <div className="absolute inset-0 pointer-events-none bg-black/10 bg-gradient-to-t from-black/40 to-transparent" />
       </div>
     </section>
   );
