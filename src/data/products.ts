@@ -44,9 +44,9 @@ export const PRODUCTS: Product[] = [
     priceIDR: 3120000,
     status: 'AVAILABLE',
     description: 'RED FLARE DNS Lantern dalam kemasan karton.',
-    imagePackshot: '/images/flare-dns-karton.webp',
+    imagePackshot: '/images/flare-dns-karton-box.webp',
     gallery: [
-      '/images/flare-dns-karton.webp'
+      '/images/flare-dns-karton-box.webp'
     ]
   },
   {
